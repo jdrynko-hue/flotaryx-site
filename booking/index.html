@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="1; url=/flotaryx-site/">
+  <link rel="canonical" href="https://flotaryx.com/">
+  <title>Flotaryx — Fleet and Garage</title>
+  <link rel="stylesheet" href="/flotaryx-site/home.css">
+  <script>
+    const lang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
+    const destination = new URL('/flotaryx-site/', window.location.origin);
+    if (['en','pl','de','sk','cs','hu','ro','es','fr','it','uk','pt'].includes(lang)) {
+      destination.searchParams.set('lang', lang);
+    }
+    window.location.replace(destination);
+  </script>
+</head>
+<body>
+  <main class="wrap hero"><a href="/flotaryx-site/">Flotaryx — Fleet · Garage</a></main>
+</body>
+</html>
