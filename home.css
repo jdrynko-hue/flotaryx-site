@@ -104,6 +104,12 @@ p + p { margin-block-start: .7rem; }
 .feature-grid, .price-grid { margin-block-start: 28px; }
 .feature, .price, .faq { min-inline-size: 0; border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 3vw, 32px); }
 .feature, .faq { background: var(--white); }
+
+.fleet-feature-icon {
+  display: block;
+  margin-block-end: 14px;
+  color: var(--ink);
+}
 .dark { background: var(--ink); color: var(--white); }
 .dark .section-lead, .price p { color: var(--muted-on-dark); }
 .price { border-color: #486055; }
