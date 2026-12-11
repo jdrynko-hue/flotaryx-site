@@ -99,6 +99,8 @@ p + p { margin-block-start: .7rem; }
 .hero .trial { font-size: .875rem; font-weight: 700; }
 .section { padding: clamp(47px, 8vw, 106px) 0; border-block-start: 1px solid var(--line); }
 .section-lead { margin-block-start: 12px; color: var(--muted); max-width: 56ch; }
+.section > .wrap > h2,
+.section > .wrap > .section-lead { text-align: center; margin-inline: auto; }
 .timeline { margin: 35px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 .timeline li { border-block-start: 2px solid var(--moss); padding-block-start: 14px; min-inline-size: 0; }
 .timeline time { display: block; margin-block-end: 12px; color: var(--moss); font: 700 1.4rem/1.15 var(--heading); font-variant-numeric: tabular-nums; }
