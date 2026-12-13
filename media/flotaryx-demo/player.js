@@ -17,7 +17,7 @@ function syncCaptions(){
 function loadVoice(){
  mediaVoice=voice.value;
  video.preload="metadata";
- video.src=new URL('fleet-'+mediaVoice+'-wide.mp4', mediaBase).href;
+ video.src=new URL('fleet-'+mediaVoice+'-wide.mp4?v=stable-20261213', mediaBase).href;
  video.onloadedmetadata=()=>{
    if(!dialog.open)return;
    if(requestedTime>0)video.currentTime=Math.min(requestedTime,video.duration-.05);
