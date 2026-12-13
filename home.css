@@ -188,3 +188,4 @@ p + p { margin-block-start: .7rem; }
   .brand img { width: 30px; height: 30px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
+.module p.standalone { margin-block: -.6rem 1.35rem; font-size: .9rem; font-weight: 600; }
