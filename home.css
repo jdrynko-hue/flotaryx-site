@@ -190,3 +190,4 @@ p + p { margin-block-start: .7rem; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
 .module p.standalone { margin-block: -.6rem 1.35rem; font-size: .92rem; font-weight: 400; }
+.feature .soon { display: inline-block; margin-block-start: .4rem; padding: 3px 10px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); color: var(--muted); font-size: .8rem; font-weight: 600; }
