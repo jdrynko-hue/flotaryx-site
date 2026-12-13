@@ -85,12 +85,13 @@ p + p { margin-block-start: .7rem; }
 .nav-compact-label{font-size:12px;display:inline}
 .hero { padding: clamp(54px, 10vw, 133px) 0 clamp(46px, 7vw, 88px); }
 .hero-lead { color: var(--muted); max-width: 55ch; margin-block: 1.4rem clamp(30px, 5vw, 62px); font-size: clamp(1rem, 1.9vw, 1.25rem); }
+.hero h1, .hero-lead { text-align: center; margin-inline: auto; }
 .module-grid, .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .feature-grid, .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .role-grid { margin-block-start: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.module { min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; border-radius: 22px; padding: clamp(21px, 4vw, 42px); }
+.module { min-inline-size: 0; display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 22px; padding: clamp(21px, 4vw, 42px); }
 .module h2 { font-size: clamp(2rem, 5vw, 4.1rem); }
-.module p { margin-block: .6rem 1.35rem; }
+.module p { margin-block: .6rem 1.35rem; font-size: clamp(1.1rem, 1.7vw, 1.3rem); line-height: 1.45; }
 .module .button { margin-block-start: auto; }
 .module-fleet { color: var(--white); background: var(--ink); }
 .module-fleet p { color: var(--muted-on-dark); }
@@ -188,4 +189,4 @@ p + p { margin-block-start: .7rem; }
   .brand img { width: 30px; height: 30px; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior: auto; } }
-.module p.standalone { margin-block: -.6rem 1.35rem; font-size: .9rem; font-weight: 600; }
+.module p.standalone { margin-block: -.6rem 1.35rem; font-size: .92rem; font-weight: 400; }
