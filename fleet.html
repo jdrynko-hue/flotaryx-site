@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flotaryx Fleet · Centrum operacyjne</title>
+<link rel="stylesheet" href="/proto/studio.css"></head>
+<body>
+<a class="skip" href="#dashboard">Przejdź do danych</a>
+<aside class="rail">
+<a class="logo" href="/index.html?lang=pl"><img src="/icons/flotaryx.svg" alt=""><span>Flotaryx</span></a>
+<span class="workspace"><b>ND</b><span>Northline Demo<small>Fleet</small></span></span>
+<nav aria-label="Widoki Fleet">
+<button data-view="overview" aria-current="page"><span aria-hidden="true">▦</span> Panel floty</button>
+<button data-view="costs"><span aria-hidden="true">▥</span> Koszty i przestoje</button>
+<button data-view="efficiency"><span aria-hidden="true">≋</span> Koszt na km</button>
+<button data-view="deadlines"><span aria-hidden="true">▤</span> Terminy obsługi</button>
+</nav>
+<a class="back-site" href="/index.html?lang=pl">Wróć do strony głównej</a>
+</aside>
+<main id="dashboard">
+<header class="main-head">
+<div><span class="demo-label">Dane demonstracyjne</span><h1 id="view-title">Panel floty</h1><p id="view-desc">Gotowość pojazdów i sprawy wymagające uwagi.</p></div>
+<div class="filters">
+<label>Okres<select id="range"><option value="6">Ostatnie 6 miesięcy</option><option value="3">Ostatnie 3 miesiące</option><option value="1">Bieżący miesiąc</option></select></label>
+<label>Pojazd<select id="vehicle"><option value="all">Wszystkie pojazdy</option></select></label>
+</div>
+</header>
+<div id="workspace-body" aria-live="polite"></div>
+</main>
+<dialog id="detail" aria-labelledby="detail-title"><form method="dialog"><button class="close" aria-label="Zamknij szczegóły">×</button></form><h2 id="detail-title"></h2><p id="detail-note"></p><div id="detail-body"></div></dialog>
+<script src="/proto/studio.js"></script>
+</body></html>

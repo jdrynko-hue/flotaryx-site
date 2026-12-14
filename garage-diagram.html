@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>@font-face{font-family:"Inter";src:url(fonts/Inter-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Medium.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Inter";src:url(fonts/Inter-SemiBold.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Inter";src:url(fonts/Inter-Bold.woff2) format("woff2");font-weight:700}
+@font-face{font-family:"Space Grotesk";src:url(fonts/SpaceGrotesk-Bold.woff2) format("woff2");font-weight:700}
+:root{--ink:#0e1f1a;--moss:#1f6f5a;--amber:#f2a81d;--cream:#f6f3ea;--line:#e1dbc9;--muted:#4b5b54;--series:#b0741a;--grid:#ece6d6;
+--heading:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:400 15px/1.45 var(--body)}
+h1,h2,h3{font-family:var(--heading);margin:0}
+
+.sec{max-width:1180px;margin:0 auto;padding:60px 24px}
+.eb{display:block;width:max-content;margin:0 auto 10px;background:var(--amber);font:700 12px var(--body);letter-spacing:.08em;padding:6px 12px;border-radius:999px}
+h2{text-align:center;font-size:40px;letter-spacing:-.02em}.lead{text-align:center;color:var(--muted);max-width:620px;margin:10px auto 0}
+ol{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
+ol::before{content:'';position:absolute;left:8%;right:8%;top:74px;border-top:2px dashed #cbbf9f}
+.st{position:relative;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 14px 18px}
+.who{display:inline-block;font:700 11px var(--body);padding:4px 9px;border-radius:999px;margin-bottom:12px}
+.c .who{background:#e3efe8;color:var(--moss)}.g .who{background:#fbeccc;color:#8a5c00}.b .who{background:#ece6d6;color:var(--ink)}
+.n{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 12px;border-radius:50%;font:700 18px var(--heading);position:relative;z-index:1}
+.c .n{background:var(--moss);color:#fff}.g .n{background:var(--amber);color:var(--ink)}.b .n{background:var(--ink);color:#fff}
+.st h3{font-size:18px}.st p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+.legend{display:flex;justify-content:center;gap:22px;margin-top:22px;font-size:13px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media(max-width:760px){ol{grid-template-columns:1fr}ol::before{left:50%;right:auto;top:20px;bottom:20px;border-top:0;border-left:2px dashed #cbbf9f}h2{font-size:28px}}
+</style></head><body><section class="sec"><span class="eb">GARAGE</span><h2>Od zgłoszenia do odbioru</h2><p class="lead">Jedno zlecenie, pięć kroków. Każda strona widzi tylko swoją część i nikt nie musi dzwonić z pytaniem o status.</p>
+<ol><li class="st c"><span class="who">Klient lub flota</span><span class="n">1</span><h3>Zgłoszenie</h3><p>Opis usterki, zdjęcie, termin</p></li><li class="st g"><span class="who">Warsztat</span><span class="n">2</span><h3>Kosztorys</h3><p>Części i robocizna w jednej wersji</p></li><li class="st c"><span class="who">Klient lub flota</span><span class="n">3</span><h3>Akceptacja</h3><p>Jedno kliknięcie, zapis wersji</p></li><li class="st g"><span class="who">Warsztat</span><span class="n">4</span><h3>Naprawa i inspekcja</h3><p>Status na bieżąco, zdjęcia DVI</p></li><li class="st b"><span class="who">Obie strony</span><span class="n">5</span><h3>Odbiór i historia</h3><p>Wpis w historii pojazdu</p></li></ol><div class="legend"><span><i style="background:var(--moss)"></i>klient lub flota</span><span><i style="background:var(--amber)"></i>warsztat</span><span><i style="background:var(--ink)"></i>obie strony</span></div></section></body></html>
