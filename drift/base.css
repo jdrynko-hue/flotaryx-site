@@ -1,0 +1,34 @@
+@font-face{font-family:Inter;src:url(/fonts/Inter-Regular.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter-Medium.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter-SemiBold.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(/fonts/SpaceGrotesk-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+:root{
+ color-scheme:dark;--paper:#f6f3ea;--soft:#c1d5cc;--accent:#ffb632;--fresh:#8ae4b6;--night:#0e1f1a;
+ --edge:rgba(211,245,225,.17);--ice:linear-gradient(130deg,rgba(40,76,64,.72),rgba(12,38,31,.83));
+ --shade:0 23px 52px -26px #0009,0 4px 12px #06151120,inset 0 1px 0 #fffffe0b;
+ --body:Inter,system-ui,sans-serif;--heading:"Space Grotesk",Inter,system-ui,sans-serif;
+ --amber:var(--accent);--amber-mark:var(--accent);--moss:#7bd9af;--muted:#bed3ca;--muted-on-dark:var(--soft);--line:var(--edge);
+ background:#081e18;color:var(--paper);scroll-padding-top:100px
+}
+body{margin:0;background:transparent;color:var(--paper);font-family:var(--body);isolation:isolate;-webkit-font-smoothing:antialiased}
+::selection{background:#ffc452;color:#0c2c20}
+[hidden]{display:none!important}
+a,button,input,select,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #ffcb64!important;outline-offset:4px}
+.fx-world,.fx-world *{box-sizing:border-box;pointer-events:none}
+.fx-world{position:fixed;inset:0;overflow:hidden;z-index:-1;background:radial-gradient(ellipse at 77% 45%,#174639,#0f3027 36%,transparent 66%),linear-gradient(127deg,#0b221c,#081b16 64%,#0d281f)}
+.fx-world .dots{position:absolute;inset:0;background:radial-gradient(circle,#bee4ca .85px,transparent 1px) 0 0 / 26px 26px;opacity:.11;mask-image:linear-gradient(110deg,transparent 13%,#000 70%)}
+.fx-world .routes{position:absolute;inset:-13%;width:126%;height:126%;opacity:.64;max-inline-size:none}
+.fx-world .halo{position:absolute;width:min(86vw,1200px);aspect-ratio:1;top:0;left:0;border-radius:50%;background:radial-gradient(ellipse,#4fa17e40,transparent 61%)}
+#fx-sign{position:absolute;top:52%;left:73%;width:min(52vw,780px);height:auto;max-inline-size:none;transform:translate(-50%,-50%);will-change:transform;transform-origin:center;filter:drop-shadow(0 24px 21px #000d0855)}
+body:not(.fx-home) #fx-sign{width:min(70vw,850px);opacity:.105;left:80%;top:47%;filter:none}
+.fx-icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.fx-reduce .fx-world #fx-sign{will-change:auto}
+@media(max-width:800px){
+ .fx-world{background:radial-gradient(ellipse at 66% 60%,#1f4b3f,#0e3027 40%,transparent 70%),#091f1a}
+ .fx-world .dots{opacity:.095;mask-image:linear-gradient(170deg,transparent 5%,black 75%)}
+ #fx-sign{width:min(102vw,560px);left:50%;top:60%}
+ body:not(.fx-home) #fx-sign{width:100vw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0s!important;animation:none!important}}

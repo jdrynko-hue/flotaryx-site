@@ -18,13 +18,45 @@
   <link rel="stylesheet" href="/home.css">
   <link rel="stylesheet" href="/proto/proto.css">
   <link rel="stylesheet" href="/media/flotaryx-demo/home.css">
-</head>
-<body>
+<link rel="stylesheet" href="/drift/base.css"><link rel="stylesheet" href="/drift/home.css"><link rel="preload" as="image" href="/drift/mark.webp"><script defer src="/drift/sky.js"></script></head>
+<body class="fx-home"><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="fx-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+ <symbol id="fx-play" viewBox="0 0 24 24"><path d="M6 4.8q0-1.7 1.6-.9l13 7.2q1.4.9 0 1.8l-13 7.2q-1.6.8-1.6-.9z" fill="currentColor"/></symbol>
+ <symbol id="fx-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+ <symbol id="fx-van" viewBox="0 0 24 24"><path d="M2 17h2m4 0h8m4 0h2v-5l-4-5h-4m0 10V5H3a1 1 0 0 0-1 1v11m12-5h8"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+ <symbol id="fx-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="fx-document" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h4"/></symbol>
+ <symbol id="fx-motion" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></symbol>
+ <symbol id="fx-mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 7v3.6"/></symbol>
+ <symbol id="fx-trend" viewBox="0 0 24 24"><path d="m2 17 7-7 4 4 8-8m-6 0h6v6"/></symbol>
+ <symbol id="fx-warn" viewBox="0 0 24 24"><path d="M10.1 4.3 2.5 17.8A2.1 2.1 0 0 0 4.4 21h15.2a2.1 2.1 0 0 0 1.9-3.2L13.9 4.3a2.2 2.2 0 0 0-3.8 0zM12 9v4m0 4h.01"/></symbol>
+ <symbol id="fx-gauge" viewBox="0 0 24 24"><path d="M3.6 18a10 10 0 1 1 16.8 0M12 14l5-6M6 12h1m10 0h1M12 6v1"/><circle cx="12" cy="14" r="1.2"/></symbol>
+ <symbol id="fx-work" viewBox="0 0 24 24"><path d="M3 21V8l9-5 9 5v13M7 21V11h10v10M7 15h10M7 18h10"/></symbol>
+</defs></svg>
+<div class="fx-world" aria-hidden="true">
+ <div class="dots"></div><div class="halo"></div>
+ <svg class="routes" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#7dc7a7" stop-opacity=".02"/><stop offset=".6" stop-color="#91d4ad" stop-opacity=".36"/><stop offset="1" stop-color="#7dc7a7" stop-opacity=".25"/></linearGradient></defs>
+  <g fill="none" stroke="url(#fade)" stroke-width="1">
+   <path d="M-120 1050Q205 803 673 821T1173 508T1730 214"/>
+   <path d="M-110 1061Q205 815 673 833T1185 508T1740 226"/>
+   <path d="M280 -90C646 62 629 343 958 339S1289 658 1772 610"/>
+   <path d="M257 -92C628 64 610 355 954 351S1289 670 1772 622"/>
+   <path d="M448 1064C662 911 967 1034 1030 792S716 281 1211 -30" stroke-dasharray="3 7"/>
+   <path d="M130 1070C570 504 880 885 1326 185Q1499 -46 1733 -54" stroke="#f8b946" stroke-opacity=".4" stroke-dasharray="3 9" stroke-width="1.5"/>
+   <path d="M725 1040C1421 878 1455 1041 1740 636M694 1035C1390 873 1424 1036 1709 631"/>
+  </g>
+  <g fill="#ffc456" stroke="#f5b43c" stroke-opacity=".18" stroke-width="12"><circle cx="1326" cy="185" r="4"/><circle cx="673" cy="821" r="4"/></g>
+  <g fill="#96d9bc" stroke="#96d9bc" stroke-opacity=".16" stroke-width="9"><circle cx="958" cy="339" r="3"/><circle cx="1030" cy="792" r="3"/></g>
+ </svg>
+ <img id="fx-sign" src="/drift/mark.webp" width="1350" height="1242" alt="">
+</div>
+
   <a href="#main-content" class="skip-link" data-en="Skip to content" data-pl="Przejdź do treści" data-de="Zum Inhalt springen" data-sk="Preskočiť na obsah" data-cs="Přeskočit na obsah" data-hu="Ugrás a tartalomra" data-ro="Sari la conținut" data-es="Ir al contenido" data-fr="Aller au contenu" data-it="Vai al contenuto" data-uk="Перейти до вмісту" data-pt="Saltar para o conteúdo">Перейти до вмісту</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/uk/"><img src="/icons/flotaryx.svg" width="37" height="37" alt=""><span class="wordmark">flotary<b>x</b></span></a>
-      <nav class="header-nav" aria-label="Основна навігація" data-aria-en="Main navigation" data-aria-pl="Menu główne" data-aria-de="Hauptnavigation" data-aria-sk="Hlavná navigácia" data-aria-cs="Hlavní navigace" data-aria-hu="Fő navigáció" data-aria-ro="Navigare principală" data-aria-es="Navegación principal" data-aria-fr="Navigation principale" data-aria-it="Navigazione principale" data-aria-uk="Основна навігація" data-aria-pt="Navegação principal">
+      <nav class="header-nav" id="fx-nav" aria-label="Основна навігація" data-aria-en="Main navigation" data-aria-pl="Menu główne" data-aria-de="Hauptnavigation" data-aria-sk="Hlavná navigácia" data-aria-cs="Hlavní navigace" data-aria-hu="Fő navigáció" data-aria-ro="Navigare principală" data-aria-es="Navegación principal" data-aria-fr="Navigation principale" data-aria-it="Navigazione principale" data-aria-uk="Основна навігація" data-aria-pt="Navegação principal">
         <a href="#how" data-en="How it works" data-pl="Jak to działa" data-de="So funktioniert’s" data-sk="Ako to funguje" data-cs="Jak to funguje" data-hu="Hogyan működik" data-ro="Cum funcționează" data-es="Cómo funciona" data-fr="Fonctionnement" data-it="Come funziona" data-uk="Як це працює" data-pt="Como funciona">Як це працює</a>
         <a href="#workday" data-en="A workday" data-pl="Dzień pracy" data-de="Ein Arbeitstag" data-sk="Pracovný deň" data-cs="Pracovní den" data-hu="Egy munkanap" data-ro="O zi de lucru" data-es="Un día de trabajo" data-fr="Une journée de travail" data-it="Una giornata di lavoro" data-uk="Робочий день" data-pt="Um dia de trabalho">Робочий день</a>
         <a href="#features" data-en="Features" data-pl="Funkcje" data-de="Funktionen" data-sk="Funkcie" data-cs="Funkce" data-hu="Funkciók" data-ro="Funcționalități" data-es="Funciones" data-fr="Fonctionnalités" data-it="Funzionalità" data-uk="Функції" data-pt="Funcionalidades">Функції</a>
@@ -52,16 +84,35 @@
             <li><a href="/uk/start/" lang="uk" data-language-option="uk" aria-current="true">Українська</a></li>
             <li><a href="/pt/start/" lang="pt" data-language-option="pt">Português</a></li>
           </ul>
-        </details>
+        </details><button type="button" class="fx-menu" aria-label="Menu" aria-controls="fx-drawer" aria-expanded="false"><svg class="fx-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
-  </header>
+  <nav class="fx-drawer" id="fx-drawer" hidden></nav><div class="fx-progress"></div></header>
   <main id="main-content" tabindex="-1">
     <section class="hero">
-      <div class="wrap">
-        <h1 data-en="From vehicle check to workshop pickup." data-pl="Od kontroli pojazdu do odbioru z warsztatu." data-de="Von der Fahrzeugkontrolle bis zur Abholung." data-sk="Od kontroly vozidla až po prevzatie zo servisu." data-cs="Od kontroly vozidla až po převzetí ze servisu." data-hu="A járműellenőrzéstől a műhelyből való átvételig." data-ro="De la verificarea vehiculului la ridicarea din service." data-es="De la revisión del vehículo a la recogida en el taller." data-fr="Du contrôle du véhicule à sa récupération à l’atelier." data-it="Dal controllo del veicolo al ritiro in officina." data-uk="Від огляду автомобіля до видачі з майстерні." data-pt="Da inspeção do veículo à recolha na oficina.">Від огляду автомобіля до видачі з майстерні.</h1>
+      <div class="wrap"><div class="fx-intro"><div class="fx-head"><span class="eyebrow fx-label">Fleet &amp; Garage</span><h1 data-en="From vehicle check to workshop pickup." data-pl="Od kontroli pojazdu do odbioru z warsztatu." data-de="Von der Fahrzeugkontrolle bis zur Abholung." data-sk="Od kontroly vozidla až po prevzatie zo servisu." data-cs="Od kontroly vozidla až po převzetí ze servisu." data-hu="A járműellenőrzéstől a műhelyből való átvételig." data-ro="De la verificarea vehiculului la ridicarea din service." data-es="De la revisión del vehículo a la recogida en el taller." data-fr="Du contrôle du véhicule à sa récupération à l’atelier." data-it="Dal controllo del veicolo al ritiro in officina." data-uk="Від огляду автомобіля до видачі з майстерні." data-pt="Da inspeção do veículo à recolha na oficina.">Від огляду автомобіля до видачі з майстерні.</h1>
         <p class="hero-lead" data-en="Connect your fleet and workshop. Track fault reports, repair approvals and vehicle history as work progresses." data-pl="Połącz flotę i warsztat. Śledź zgłoszenia usterek, akceptacje kosztorysów i historię pojazdu w trakcie pracy." data-de="Verbinden Sie Flotte und Werkstatt. Verfolgen Sie Mängelmeldungen, Reparaturfreigaben und die Fahrzeughistorie." data-sk="Prepojte vozový park a servis. Sledujte hlásenia porúch, schválenia opráv a históriu vozidla." data-cs="Propojte vozový park a servis. Sledujte hlášení závad, schválení oprav a historii vozidla." data-hu="Kapcsolja össze a flottát és a műhelyt. Kövesse a hibajelentéseket, a javítások jóváhagyását és a járműelőzményeket." data-ro="Conectează flota și service-ul. Urmărește sesizările, aprobările reparațiilor și istoricul vehiculului." data-es="Conecta la flota y el taller. Sigue las incidencias, las autorizaciones y el historial del vehículo." data-fr="Reliez votre flotte à votre atelier. Suivez les signalements, les validations de réparation et l’historique du véhicule." data-it="Collega flotta e officina. Segui le segnalazioni, le autorizzazioni alle riparazioni e lo storico dei veicoli." data-uk="Поєднайте автопарк і майстерню. Відстежуйте повідомлення про несправності, погодження ремонту та історію автомобіля." data-pt="Ligue a frota à oficina. Acompanhe avarias, aprovações de reparações e o histórico dos veículos.">Поєднайте автопарк і майстерню. Відстежуйте повідомлення про несправності, погодження ремонту та історію автомобіля.</p>
-        <nav class="module-grid" id="ecosystem" aria-label="Модулі Flotaryx" data-aria-en="Flotaryx modules" data-aria-pl="Moduły Flotaryx" data-aria-de="Flotaryx-Module" data-aria-sk="Moduly Flotaryx" data-aria-cs="Moduly Flotaryx" data-aria-hu="Flotaryx-modulok" data-aria-ro="Module Flotaryx" data-aria-es="Módulos de Flotaryx" data-aria-fr="Modules Flotaryx" data-aria-it="Moduli Flotaryx" data-aria-uk="Модулі Flotaryx" data-aria-pt="Módulos Flotaryx">
+        </div><div class="fx-visual">
+    <div class="fx-anchor" aria-hidden="true"></div>
+    <a class="notice glass drift" href="#workday" data-depth="0.68">
+     <span class="token"><svg class="fx-icon" aria-hidden="true"><use href="#fx-check"/></svg></span>
+     <div><strong><span data-extra="done">Check complete</span></strong><small>Ford Transit · 07:30</small></div>
+    </a>
+    <a href="#reports" class="chart glass drift" data-depth="1.12">
+     <div class="row"><b><span data-extra="ready">Fleet readiness</span></b><svg class="fx-icon" aria-hidden="true"><use href="#fx-gauge"/></svg></div>
+     <div class="stat"><strong class="count">92%</strong><span class="delta"><svg class="fx-icon" aria-hidden="true"><use href="#fx-trend"/></svg> <span data-extra="growth"></span></span></div>
+     <svg class="plot" viewBox="0 0 280 76" aria-hidden="true">
+      <defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fcb332" stop-opacity=".36"/><stop offset="1" stop-color="#fcb332" stop-opacity="0"/></linearGradient></defs>
+      <path stroke="#e6f5e6" opacity=".15" stroke-dasharray="3 5" d="M2 15H278M2 39H278M2 63H278"/>
+      <path fill="url(#fill)" d="M3 55 C25 55 30 33 48 33S73 44 94 44S121 22 140 22S164 34 186 34S210 45 232 45S256 11 277 11 L277 76H3Z"/>
+      <path fill="none" stroke="#ffbb3a" stroke-width="3.2" stroke-linecap="round" d="M3 55 C25 55 30 33 48 33S73 44 94 44S121 22 140 22S164 34 186 34S210 45 232 45S256 11 277 11"/>
+      <circle cx="277" cy="11" r="10" fill="#ffc347" opacity=".18"/><circle cx="277" cy="11" r="4.5" fill="#ffc347"/>
+     </svg>
+     <div class="days" aria-hidden="true"><span>Pn</span><span>Wt</span><span>Śr</span><span>Cz</span><span>Pt</span><span>So</span><span>Nd</span></div>
+    </a>
+   </div>
+   <div class="fx-actions"><button type="button" data-open-film data-languages="pl en" class="button button-amber fx-video"><svg class="fx-icon" aria-hidden="true"><use href="#fx-play"/></svg> <span data-extra="film">Watch film</span><span class="duration">2:30</span></button><a class="button fx-choose" href="#ecosystem"><svg class="fx-icon" aria-hidden="true"><use href="#fx-motion"/></svg> <span data-extra="pick">Choose a module</span></a></div>
+<div class="fx-tools"><button class="fx-motion" type="button" role="switch" aria-checked="true"><svg class="fx-icon" aria-hidden="true"><use href="#fx-motion"/></svg> <span data-extra="motion">Parallax</span><i></i></button><span class="fx-sample" data-extra="sample">Sample data</span></div></div><nav class="module-grid" id="ecosystem" aria-label="Модулі Flotaryx" data-aria-en="Flotaryx modules" data-aria-pl="Moduły Flotaryx" data-aria-de="Flotaryx-Module" data-aria-sk="Moduly Flotaryx" data-aria-cs="Moduly Flotaryx" data-aria-hu="Flotaryx-modulok" data-aria-ro="Module Flotaryx" data-aria-es="Módulos de Flotaryx" data-aria-fr="Modules Flotaryx" data-aria-it="Moduli Flotaryx" data-aria-uk="Модулі Flotaryx" data-aria-pt="Módulos Flotaryx">
           <article class="module module-fleet">
             <h2>Fleet</h2>
             <p data-en="Vehicles, drivers, daily checks and repair history for your fleet." data-pl="Pojazdy, kierowcy, codzienne kontrole i historia napraw Twojej floty." data-de="Fahrzeuge, Fahrer, tägliche Kontrollen und Reparaturhistorie Ihrer Flotte." data-sk="Vozidlá, vodiči, denné kontroly a história opráv vášho vozového parku." data-cs="Vozidla, řidiči, denní kontroly a historie oprav vašeho vozového parku." data-hu="Járművek, sofőrök, napi ellenőrzések és a flotta javítási előzményei." data-ro="Vehicule, șoferi, verificări zilnice și istoricul reparațiilor flotei tale." data-es="Vehículos, conductores, controles diarios e historial de reparaciones de tu flota." data-fr="Véhicules, conducteurs, contrôles quotidiens et historique des réparations de votre flotte." data-it="Veicoli, conducenti, controlli giornalieri e storico delle riparazioni della flotta." data-uk="Автомобілі, водії, щоденні огляди та історія ремонтів вашого автопарку." data-pt="Veículos, condutores, verificações diárias e histórico de reparações da sua frota.">Автомобілі, водії, щоденні огляди та історія ремонтів вашого автопарку.</p>
@@ -186,7 +237,7 @@
             <p data-en="The workshop sends the estimate, you approve it with one click, and the work can start." data-pl="Warsztat wysyła kosztorys, Ty akceptujesz go jednym kliknięciem i praca może się zacząć." data-de="Die Werkstatt sendet den Kostenvoranschlag, Sie geben ihn mit einem Klick frei, und die Arbeit kann beginnen." data-sk="Servis pošle cenovú ponuku, vy ju schválite jedným kliknutím a práca môže začať." data-cs="Servis pošle odhad nákladů, vy ho schválíte jedním kliknutím a práce může začít." data-hu="A műhely elküldi az árajánlatot, Ön egy kattintással jóváhagyja, és kezdődhet a munka." data-ro="Service-ul trimite devizul, îl aprobați cu un clic și lucrarea poate începe." data-es="El taller envía el presupuesto, lo apruebas con un clic y el trabajo puede empezar." data-fr="L’atelier envoie le devis, vous le validez en un clic et le travail peut commencer." data-it="L’officina invia il preventivo, lo approvi con un clic e il lavoro può iniziare." data-uk="Майстерня надсилає кошторис, ви погоджуєте його одним кліком, і робота може починатися." data-pt="A oficina envia o orçamento, aprova-o com um clique e o trabalho pode começar.">Майстерня надсилає кошторис, ви погоджуєте його одним кліком, і робота може починатися.</p>
           <div class="feature-diagram diagram-5"><span data-en="Estimate" data-pl="Kosztorys" data-de="Kostenvoranschlag" data-sk="Cenová ponuka" data-cs="Odhad nákladů" data-hu="Árajánlat" data-ro="Deviz" data-es="Presupuesto" data-fr="Devis" data-it="Preventivo" data-uk="Кошторис" data-pt="Orçamento">Кошторис</span><b>→</b><span data-en="Approval" data-pl="Akceptacja" data-de="Freigabe" data-sk="Schválenie" data-cs="Schválení" data-hu="Jóváhagyás" data-ro="Aprobare" data-es="Aprobación" data-fr="Validation" data-it="Approvazione" data-uk="Погодження" data-pt="Aprovação">Погодження</span><b>→</b><span data-en="Service" data-pl="Serwis" data-de="Wartung" data-sk="Servis" data-cs="Servis" data-hu="Szerviz" data-ro="Service" data-es="Servicio" data-fr="Entretien" data-it="Manutenzione" data-uk="Обслуговування" data-pt="Manutenção">Обслуговування</span></div></article>
         </div>
-        <div class="report-explorer" aria-labelledby="report-explorer-title">
+        <div id="reports" class="report-explorer" aria-labelledby="report-explorer-title">
           <div class="report-copy">
             <h3 id="report-explorer-title" data-pl="Zobacz, co wymaga decyzji" data-en="See what needs attention" data-de="Sehen Sie, wo Handlungsbedarf besteht" data-sk="Zistite, čo si vyžaduje pozornosť" data-cs="Zjistěte, co vyžaduje pozornost" data-hu="Nézze meg, mi igényel figyelmet" data-ro="Vezi ce necesită atenție" data-es="Descubre qué requiere atención" data-fr="Repérez les points à traiter" data-it="Scopri cosa richiede attenzione" data-uk="Дізнайтеся, що потребує уваги" data-pt="Veja o que requer atenção">Дізнайтеся, що потребує уваги</h3>
             <p data-en="Choose a view to explore sample data." data-pl="Wybierz widok, aby przejrzeć przykładowe dane." data-de="Wählen Sie eine Ansicht, um Beispieldaten zu erkunden." data-sk="Vyberte zobrazenie a pozrite si ukážkové údaje." data-cs="Vyberte zobrazení a prohlédněte si ukázková data." data-hu="Válasszon nézetet a mintaadatok megtekintéséhez." data-ro="Alegeți o vizualizare pentru a explora datele de exemplu." data-es="Elija una vista para explorar los datos de ejemplo." data-fr="Choisissez une vue pour explorer les données d’exemple." data-it="Scegli una vista per esplorare i dati di esempio." data-uk="Виберіть подання, щоб переглянути приклад даних." data-pt="Escolha uma vista para explorar os dados de exemplo.">Виберіть подання, щоб переглянути приклад даних.</p>
@@ -611,5 +662,5 @@
   </dialog>
   <script src="/media/flotaryx-demo/player.js?v=stable-20261213" defer></script>
 <script src="/proto/explorer.js?v=20261214" defer></script>
-</body>
+<script src="/drift/home.js"></script></body>
 </html>
