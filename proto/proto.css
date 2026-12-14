@@ -38,7 +38,7 @@
 .billing-toggle span.on{background:var(--amber);color:#10241d}
 .billing-toggle em{font-style:normal;font-size:12px;margin-left:6px;background:#2f6b52;color:#dff3e8;padding:3px 7px;border-radius:999px}
 .plan.best{border:2px solid var(--amber);background:linear-gradient(180deg,rgba(233,168,35,.12),rgba(233,168,35,0) 60%);position:relative;transform:translateY(-8px);box-shadow:0 24px 40px -22px rgba(0,0,0,.6)}
-.plan.best::before{content:'Najczęściej wybierany';position:absolute;top:-13px;left:22px;background:var(--amber);color:#10241d;font:700 12px/1 var(--body);padding:6px 10px;border-radius:999px}
+.plan-badge{position:absolute;top:-13px;left:22px;background:var(--amber);color:#10241d;font:700 12px/1 var(--body);padding:6px 10px;border-radius:999px}
 /* kalkulator */
 .calc-result div:last-child{background:var(--amber);color:#10241d;border-radius:16px;padding:16px 18px;margin-top:10px;border:0}
 .calc-result div:last-child dt{color:#10241d!important;font-weight:600}
