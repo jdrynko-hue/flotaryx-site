@@ -26,3 +26,4 @@ details{margin-top:14px}summary{cursor:pointer;color:#17634c;font-size:13px;font
 @media(max-width:460px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .bar-button{min-height:44px}
 .bar-button{align-content:center}
+body.preview{display:block;background:#f4f5ef}body.preview .rail,body.preview .skip{display:none}body.preview main{max-width:1120px;padding:32px 40px}

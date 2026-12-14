@@ -1,32 +1,52 @@
 const byId = id => document.getElementById(id);
 const add = values => values.reduce((total, value) => total + value, 0);
-const amount = new Intl.NumberFormat('pl-PL', {
-  style: 'currency', currency: 'PLN', maximumFractionDigits: 0,
+const SUPPORTED = ['en','pl','de','sk','cs','hu','ro','es','fr','it','uk','pt'];
+const canonical = value => {
+  const code = (value || '').trim().toLowerCase().split('-')[0];
+  return SUPPORTED.includes(code) ? code : null;
+};
+let storedLanguage = null;
+try { storedLanguage = localStorage.getItem('flotaryx-language'); } catch {}
+const params = new URLSearchParams(location.search);
+const lang = canonical(params.get('lang')) || canonical(storedLanguage) ||
+  (navigator.languages || [navigator.language]).map(canonical).find(Boolean) || 'en';
+const I18N = window.FLOTARYX_STUDIO_I18N;
+const T = I18N[lang];
+const t = (key, values = {}) => Object.entries(values)
+  .reduce((text, [name, value]) => text.replaceAll('{' + name + '}', value), T[key]);
+// Sample amounts are kept in PLN and shown in the currency of the page language.
+const factor = {PLN: 1, GBP: 0.2, EUR: 0.235}[T.currency];
+const amount = new Intl.NumberFormat(T.locale, {
+  style: 'currency', currency: T.currency, maximumFractionDigits: 0,
 });
-const money = value => amount.format(value);
-const perKm = new Intl.NumberFormat('pl-PL', {minimumFractionDigits:2, maximumFractionDigits:3});
-const rateLabel = value => perKm.format(value)+'\u00a0zł/km';
-const months = ['lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+const money = value => amount.format(Math.round(value * factor));
+const perKmFormat = new Intl.NumberFormat(T.locale, {
+  style: 'currency', currency: T.currency, minimumFractionDigits: 2, maximumFractionDigits: 3,
+});
+const rateLabel = value => perKmFormat.format(value * factor) + '/km';
+const integer = new Intl.NumberFormat(T.locale);
+const monthFormat = new Intl.DateTimeFormat(T.locale, {month: 'short', timeZone: 'UTC'});
+const months = [6, 7, 8, 9, 10, 11].map(m => monthFormat.format(Date.UTC(2026, m, 15)));
 const categories = [
-  ['Serwis', 'var(--forest)'], ['Leasing', 'var(--mint)'], ['Pozostałe', 'var(--blue)'],
+  [t('catService'), 'var(--forest)'], [t('catLeasing'), 'var(--mint)'], [t('catOther'), 'var(--blue)'],
 ];
 const states = {
-  ready: ['Gotowy do pracy', '#0e4133', 'green'],
-  service: ['W naprawie', '#3c9073', 'green'],
-  stopped: ['Wyłączony', 'var(--red)', 'red'],
+  ready: [t('ready'), '#0e4133', 'green'],
+  service: [t('inService'), '#3c9073', 'green'],
+  stopped: [t('stopped'), 'var(--red)', 'red'],
 };
 const deadlineStates = {
-  overdue: ['Po terminie', 'var(--red)', 'red'],
-  soon: ['W ciągu 14 dni', 'var(--amber)', 'amber'],
-  scheduled: ['Później', 'var(--forest)', 'green'],
-  unknown: ['Brak daty', 'var(--blue)', 'blue'],
+  overdue: [t('overdue'), 'var(--red)', 'red'],
+  soon: [t('soon'), 'var(--amber)', 'amber'],
+  scheduled: [t('later'), 'var(--forest)', 'green'],
+  unknown: [t('noDate'), 'var(--blue)', 'blue'],
 };
 const reference = new Date('2026-12-13T00:00:00Z');
-const dateFormat = new Intl.DateTimeFormat('pl-PL', {dateStyle:'medium',timeZone:'UTC'});
+const dateFormat = new Intl.DateTimeFormat(T.locale, {dateStyle:'medium',timeZone:'UTC'});
 const dailyRate = 320;
 const models = ['Ford Transit', 'Renault Master', 'Mercedes Sprinter', 'Toyota Proace'];
 const vehicles = Array.from({length:24}, (_, i) => ({
-  id: 'DEMO '+(24+i), model:models[i%4],
+  id: 'FX '+(2424+i), model:models[i%4],
   state:i<18?'ready':i<23?'service':'stopped',
   reports:months.map((_,m)=>({
     expenses:[
@@ -38,31 +58,31 @@ const vehicles = Array.from({length:24}, (_, i) => ({
     verifiedKm:i%8===0&&m>1?null:1550+(i*409+m*233)%2500,
   })),
   due:[
-    {kind:'Przegląd techniczny',offset:i===15?null:i<3?-i-2:i*3+2},
-    {kind:'Ubezpieczenie',offset:i===20?null:i<6?i+3:i*4+20},
+    {kind:t('kindInspection'),offset:i===15?null:i<3?-i-2:i*3+2},
+    {kind:t('kindInsurance'),offset:i===20?null:i<6?i+3:i*4+20},
   ],
 }));
 const priorities = {
-  'DEMO 47': 'Hamulec postojowy · do sprawdzenia',
-  'DEMO 42': 'Oczekuje na zgodę · kosztorys warsztatu',
-  'DEMO 43': 'Naprawa zawieszenia',
+  'FX 2447': t('prioBrake'),
+  'FX 2442': t('prioApproval'),
+  'FX 2443': t('prioSuspension'),
 };
 const views={
-  overview:['Panel floty','Gotowość pojazdów i sprawy wymagające uwagi.'],
-  costs:['Koszty i przestoje','Wydatki księgowe i szacowany wpływ przestojów w osobnych wykresach.'],
-  deadlines:['Terminy obsługi','Zaległości, najbliższe terminy i brakujące daty.'],
-  efficiency:['Koszt na kilometr','Porównaj pojazdy na podstawie zweryfikowanego dystansu.'],
+  overview:[t('overview'),t('overviewDesc')],
+  costs:[t('costs'),t('costsDesc')],
+  deadlines:[t('deadlines'),t('deadlinesDesc')],
+  efficiency:[t('efficiency'),t('efficiencyDesc')],
 };
-const requestedView = new URLSearchParams(location.search).get('view');
+const requestedView = params.get('view');
 let view = Object.hasOwn(views, requestedView) ? requestedView : 'overview';
 const detailActions = [];
-const format = data => typeof data==='number'?String(data):data;
+const format = data => typeof data==='number'?integer.format(data):data;
 function action(callback) { return detailActions.push(callback)-1; }
 function table(headings, rows) {
   return '<table><thead><tr>'+headings.map(x=>'<th>'+x+'</th>').join('')+
     '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+format(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
-function openDetail(title, note, rows, headings=['Pozycja','Wartość']) {
+function openDetail(title, note, rows, headings=[t('item'),t('value')]) {
   byId('detail-title').textContent=title;
   byId('detail-note').textContent=note;
   byId('detail-body').innerHTML=table(headings,rows);
@@ -79,17 +99,18 @@ function legend(entries) {
   return '<div class="legend">'+entries.map(([name,color])=>'<span><i style="--tone:'+color+'"></i>'+name+'</span>').join('')+'</div>';
 }
 function plot(rows,labels,callback) {
-  const peak=Math.max(1,...rows.map(row=>add(row.values)));
+  // Axis ticks are rounded in the displayed currency.
+  const peak=Math.max(1,...rows.map(row=>add(row.values)*factor));
   const unit=10**Math.floor(Math.log10(peak / 4));
   const tick=Math.ceil(peak / (4*unit))*unit;
-  const max=4*tick;
-  const axis=Array.from({length:5},(_,i)=>'<span>'+money((4-i)*tick)+'</span>').join('');
+  const max=4*tick/factor;
+  const axis=Array.from({length:5},(_,i)=>'<span>'+amount.format((4-i)*tick)+'</span>').join('');
   const bars=rows.map(row=>'<div class="column"><button data-act="'+action(()=>callback(row))+
     '" aria-label="'+row.label+': '+money(add(row.values))+'" style="height:'+Math.max(1,add(row.values)/max*100)+'%">'+
     row.values.map((v,i)=>'<span aria-hidden="true" style="flex:'+v+';background:'+labels[i][1]+'"></span>').join('')+
     '</button><span class="month">'+row.label+'</span></div>').join('');
   return '<figure class="figure"><div class="chart-frame"><div class="chart-axis" aria-hidden="true">'+axis+'</div><div class="plot">'+bars+'</div></div>'+legend(labels)+
-    '<details><summary>Pokaż wartości w tabeli</summary>'+table(['Miesiąc',...labels.map(([l])=>l)],
+    '<details><summary>'+t('showTable')+'</summary>'+table([t('month'),...labels.map(([l])=>l)],
       rows.map(row=>[row.label,...row.values.map(money)]))+'</details></figure>';
 }
 function bars(rows,max) {
@@ -109,33 +130,33 @@ function current() {
 function deadlines(active) {
   return active.flatMap(vehicle=>vehicle.due.map(({kind,offset})=>{
     const state=offset===null?'unknown':offset<0?'overdue':offset<=14?'soon':'scheduled';
-    const date=offset===null?'Brak daty':dateFormat.format(reference.getTime()+offset*86400000);
+    const date=offset===null?t('noDate'):dateFormat.format(reference.getTime()+offset*86400000);
     return {vehicle:vehicle.id,kind,offset,state,date};
   })).sort((a,b)=>(a.offset??Infinity)-(b.offset??Infinity));
 }
 function deadlineDetail(row) {
-  openDetail(row.vehicle,'Stan na '+dateFormat.format(reference),[
-    ['Rodzaj',row.kind],['Termin',row.date],['Status',deadlineStates[row.state][0]],
+  openDetail(row.vehicle,t('asOf',{date:dateFormat.format(reference)}),[
+    [t('kind'),row.kind],[t('due'),row.date],[t('status'),deadlineStates[row.state][0]],
   ]);
 }
 function overview(active) {
   const counts=Object.keys(states).map(state=>[state,active.filter(v=>v.state===state)]);
   const due=deadlines(active);
   const readiness=counts.map(([state,items])=>({label:states[state][0],value:items.length,
-    text:items.length+' z '+active.length,color:states[state][1],
-    click:()=>openDetail(states[state][0],'Aktualny stan demonstracyjny',items.map(v=>[v.id,v.model]),['Pojazd','Model'])}));
+    text:t('of',{a:integer.format(items.length),b:integer.format(active.length)}),color:states[state][1],
+    click:()=>openDetail(states[state][0],t('currentState'),items.map(v=>[v.id,v.model]),[t('vehicle'),t('model')])}));
   const attention=[
     ...active.filter(v=>v.id in priorities).map(v=>({label:v.id,sub:priorities[v.id],badge:states[v.state][0],tone:states[v.state][2],
-      click:()=>openDetail(v.id,'Zdarzenie demonstracyjne',[['Zadanie',priorities[v.id]],['Stan',states[v.state][0]]])})),
+      click:()=>openDetail(v.id,t('eventDetails'),[[t('task'),priorities[v.id]],[t('state'),states[v.state][0]]])})),
     ...due.filter(r=>r.state==='overdue'||r.state==='soon').slice(0,4).map(r=>({label:r.vehicle+' · '+r.kind,
       sub:r.date,badge:deadlineStates[r.state][0],tone:deadlineStates[r.state][2],click:()=>deadlineDetail(r)})),
   ];
   return kpis([
-    ['Gotowe do pracy',counts[0][1].length,'z '+active.length+' pojazdów','green'],
-    ['W naprawie',counts[1][1].length,'bieżący stan warsztatu',''],
-    ['Po terminie',due.filter(r=>r.state==='overdue').length,'terminy wymagające reakcji','alert'],
-  ])+'<div class="grid">'+card('Plan na dziś','Wybierz pozycję, żeby sprawdzić szczegóły.',attention.length?list(attention):'<p>Brak spraw wymagających reakcji dla tego pojazdu.</p>')+
-    card('Gotowość floty','Stan bieżący · '+dateFormat.format(reference),
+    [t('kpiReady'),counts[0][1].length,t('ofVehicles',{n:active.length}),'green'],
+    [t('inService'),counts[1][1].length,t('kpiServiceSub'),''],
+    [t('overdue'),due.filter(r=>r.state==='overdue').length,t('kpiOverdueSub'),'alert'],
+  ])+'<div class="grid">'+card(t('today'),t('todaySub'),attention.length?list(attention):'<p>'+t('noIssues')+'</p>')+
+    card(t('readiness'),t('readinessSub',{date:dateFormat.format(reference)}),
       '<div class="status-track" aria-hidden="true">'+counts.filter(([,items])=>items.length).map(([state,items])=>
         '<span style="flex:'+items.length+';--tone:'+states[state][1]+'">'+items.length+'</span>').join('')+
       '</div>'+bars(readiness,active.length))+'</div>';
@@ -150,20 +171,20 @@ function costs(active) {
   const ranked=active.map(v=>({id:v.id,model:v.model,reports:v.reports.slice(first),total:add(v.reports.slice(first).map(r=>add(r.expenses)))}))
     .sort((a,b)=>b.total-a.total||a.id.localeCompare(b.id)).slice(0,5);
   const days=add(rows.map(r=>r.days));
-  const forecast=[['Szacunek','var(--amber)']];
+  const forecast=[[t('estimate'),'var(--amber)']];
   return kpis([
-    ['Koszty rzeczywiste',money(add(rows.map(r=>add(r.values)))),'Suma wydatków w okresie','green'],
-    ['Dni przestoju',days,'Dni kalendarzowe · demo',''],
-    ['Szacowany koszt przestoju',money(days*dailyRate),'Stawka demo: '+money(dailyRate)+' / dzień','amber'],
+    [t('actual'),money(add(rows.map(r=>add(r.values)))),t('actualSub'),'green'],
+    [t('downDays'),days,t('downDaysSub'),''],
+    [t('estCost'),money(days*dailyRate),t('rateSub',{rate:money(dailyRate)}),'amber'],
   ])+'<div class="grid">'+
-    card('Koszty według miesięcy','Kliknij słupek, aby zobaczyć podział wydatków.',
-      plot(rows,categories,row=>openDetail('Koszty · '+row.label,'Wydatki rzeczywiste',categories.map(([label],i)=>[label,money(row.values[i])]))))+
-    card('Szacowany koszt przestoju','Dni × stawka. Osobna miara, poza sumą wydatków.',
-      plot(rows.map(r=>({...r,values:[r.days*dailyRate]})),forecast,row=>openDetail('Szacunek · '+row.label,'Przykładowa firmowa stawka dzienna',[
-        ['Dni przestoju',row.days],['Stawka',money(dailyRate)],['Szacowany koszt',money(row.values[0])],
-      ])))+card('Najwyższe koszty pojazdów','Porównaj pojazdy w tym samym okresie.',bars(ranked.map(v=>({
+    card(t('byMonth'),t('byMonthSub'),
+      plot(rows,categories,row=>openDetail(t('costsTitle',{month:row.label}),t('actualExpenses'),categories.map(([label],i)=>[label,money(row.values[i])]))))+
+    card(t('estCost'),t('downSub'),
+      plot(rows.map(r=>({...r,values:[r.days*dailyRate]})),forecast,row=>openDetail(t('estTitle',{month:row.label}),t('estNote'),[
+        [t('downDays'),row.days],[t('rate'),money(dailyRate)],[t('estCostRow'),money(row.values[0])],
+      ])))+card(t('topCosts'),t('topCostsSub'),bars(ranked.map(v=>({
         label:v.id+' · '+v.model,value:v.total,text:money(v.total),color:'var(--forest)',
-        click:()=>openDetail(v.id,'Koszty pojazdu w wybranym okresie',categories.map(([label],i)=>[label,money(add(v.reports.map(r=>r.expenses[i])))])),
+        click:()=>openDetail(v.id,t('vehicleCosts'),categories.map(([label],i)=>[label,money(add(v.reports.map(r=>r.expenses[i])))])),
       })),ranked[0]?.total??0),true)+'</div>';
 }
 function efficiency(active) {
@@ -180,44 +201,44 @@ function efficiency(active) {
   const fleetCost=add(comparable.map(v=>v.expense));
   const ranking=comparable.slice(0,6).map(v=>({
     label:v.id+' · '+v.model,value:v.rate,text:rateLabel(v.rate),color:'var(--forest)',
-    click:()=>openDetail(v.id,'Koszt na kilometr w wybranym okresie',[
-      ['Koszty rzeczywiste',money(v.expense)],['Zweryfikowany dystans',v.km.toLocaleString('pl-PL')+' km'],
-      ['Koszt na kilometr',rateLabel(v.rate)],
+    click:()=>openDetail(v.id,t('cpkDetail'),[
+      [t('actual'),money(v.expense)],[t('verifiedDist'),integer.format(v.km)+' km'],
+      [t('efficiency'),rateLabel(v.rate)],
     ]),
   }));
   const coverageRows=[...records].sort((a,b)=>Number(a.rate!==null)-Number(b.rate!==null));
   const coverageList=items=>list(items.map(v=>({
-    label:v.id,sub:v.model,badge:v.rate===null?'Brak pełnych danych':v.km.toLocaleString('pl-PL')+' km',
+    label:v.id,sub:v.model,badge:v.rate===null?t('noFull'):integer.format(v.km)+' km',
     tone:v.rate===null?'amber':'green',
-    click:()=>openDetail(v.id,'Jakość danych dla porównania',[['Zweryfikowany dystans',v.km===null?'Brak pełnego okresu':v.km.toLocaleString('pl-PL')+' km']]),
+    click:()=>openDetail(v.id,t('dataQuality'),[[t('verifiedDist'),v.km===null?t('noFullPeriod'):integer.format(v.km)+' km']]),
   })));
   const extraCoverage=coverageRows.length>8
-    ? '<details><summary>Pokaż pozostałe pojazdy ('+(coverageRows.length-8)+')</summary>'+coverageList(coverageRows.slice(8))+'</details>'
+    ? '<details><summary>'+t('showRest',{n:coverageRows.length-8})+'</summary>'+coverageList(coverageRows.slice(8))+'</details>'
     : '';
   return kpis([
-    ['Koszt na kilometr',fleetKm>0?rateLabel(fleetCost/fleetKm):'—','Suma kosztów ÷ suma zweryfikowanych km','green'],
-    ['Porównywalne pojazdy',comparable.length,'z '+active.length+' pojazdów w wybranym zakresie',''],
-    ['Braki w dystansie',active.length-comparable.length,'Do sprawdzenia przed porównaniem','amber'],
+    [t('efficiency'),fleetKm>0?rateLabel(fleetCost/fleetKm):'—',t('cpkSub'),'green'],
+    [t('comparable'),comparable.length,t('comparableSub',{n:active.length}),''],
+    [t('gaps'),active.length-comparable.length,t('gapsSub'),'amber'],
   ])+'<div class="grid">'+card(
-    'Ranking kosztu na kilometr','Najwyższe koszty jednostkowe w zweryfikowanych danych.',
-    ranking.length?bars(ranking,ranking[0].value):'<p>Brak zweryfikowanego dystansu w wybranym okresie.</p>',
-  )+card('Pokrycie danych','Na koszt jednostkowy składają się tylko pojazdy z pełnym dystansem w wybranym okresie.',
+    t('ranking'),t('rankingSub'),
+    ranking.length?bars(ranking,ranking[0].value):'<p>'+t('noDist')+'</p>',
+  )+card(t('coverage'),t('coverageSub'),
     coverageList(coverageRows.slice(0,8))+extraCoverage)+'</div>';
 }
 function terms(active) {
   const rows=deadlines(active);
   const groups=Object.keys(deadlineStates).map(state=>[state,rows.filter(r=>r.state===state)]);
-  const hist=groups.map(([state,items])=>({label:deadlineStates[state][0],value:items.length,text:items.length.toString(),
-    color:deadlineStates[state][1],click:()=>openDetail(deadlineStates[state][0],'Terminy '+dateFormat.format(reference),items.map(r=>[r.vehicle,r.kind,r.date]),['Pojazd','Rodzaj','Termin'])}));
+  const hist=groups.map(([state,items])=>({label:deadlineStates[state][0],value:items.length,text:integer.format(items.length),
+    color:deadlineStates[state][1],click:()=>openDetail(deadlineStates[state][0],t('termsOn',{date:dateFormat.format(reference)}),items.map(r=>[r.vehicle,r.kind,r.date]),[t('vehicle'),t('kind'),t('due')])}));
   const upcoming=rows.filter(r=>r.state==='overdue'||r.state==='soon');
   return kpis([
-    ['Po terminie',groups[0][1].length,'Do zaplanowania od razu','alert'],
-    ['W ciągu 14 dni',groups[1][1].length,'Najbliższe działania','amber'],
-    ['Brak daty',groups[3][1].length,'Do uzupełnienia',''],
-  ])+'<div class="grid">'+card('Co wymaga reakcji','Zaległe i najbliższe terminy.',upcoming.length?list(upcoming.slice(0,8).map(r=>({
+    [t('overdue'),groups[0][1].length,t('overdueSub'),'alert'],
+    [t('soon'),groups[1][1].length,t('soonSub'),'amber'],
+    [t('noDate'),groups[3][1].length,t('noDateSub'),''],
+  ])+'<div class="grid">'+card(t('react'),t('reactSub'),upcoming.length?list(upcoming.slice(0,8).map(r=>({
       label:r.vehicle+' · '+r.kind,sub:r.date,badge:deadlineStates[r.state][0],tone:deadlineStates[r.state][2],click:()=>deadlineDetail(r),
-    }))):'<p>Brak terminów wymagających reakcji dla tego pojazdu.</p>')+
-    card('Rozkład terminów','Wybierz status, aby zobaczyć przypisane pozycje.',bars(hist,Math.max(...hist.map(x=>x.value))))+'</div>';
+    }))):'<p>'+t('noTerms')+'</p>')+
+    card(t('distribution'),t('distributionSub'),bars(hist,Math.max(...hist.map(x=>x.value))))+'</div>';
 }
 function render() {
   detailActions.length=0;
@@ -230,6 +251,14 @@ function render() {
   }
   byId('workspace-body').innerHTML={overview,costs,deadlines:terms,efficiency}[view](current());
 }
+document.documentElement.lang = lang;
+document.title = t('title');
+for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
+for (const element of document.querySelectorAll('[data-t-aria]')) element.setAttribute('aria-label', t(element.dataset.tAria));
+for (const link of document.querySelectorAll('[data-home]')) link.setAttribute('href', '/' + lang + '/');
+if (params.has('lang')) { try { localStorage.setItem('flotaryx-language', lang); } catch {} }
+// The home page captures each view without the navigation rail.
+if (params.get('frame') === 'preview') document.body.classList.add('preview');
 for(const vehicle of vehicles) byId('vehicle').add(new Option(vehicle.id,vehicle.id));
 document.querySelector('nav').addEventListener('click', event=>{
   const button=event.target.closest('[data-view]');

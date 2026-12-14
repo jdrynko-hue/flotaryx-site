@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Flotaryx · preview source</title>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/Inter-Regular.woff2) format('woff2');font-weight:400}
+@font-face{font-family:Inter;src:url(/fonts/Inter-SemiBold.woff2) format('woff2');font-weight:600}
+@font-face{font-family:Inter;src:url(/fonts/Inter-Bold.woff2) format('woff2');font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font:14px/1.35 Inter,"Noto Sans",system-ui,sans-serif;color:#10241d}
+.frame{display:none}.frame.on{display:block}
+#vehicle{width:1091px;padding-bottom:16px;background:#fbfaf6;overflow:hidden}
+.app-bar{height:54px;background:#0f241d;color:#fff;display:flex;align-items:center;gap:22px;padding:0 22px;font-weight:700;font-size:17px}
+.app-bar .grow{flex:1}.app-bar svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.content{padding:14px 18px}
+.banner{background:#a6ecd2;border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.banner b{display:block;font-size:18px}.banner small{font-weight:600;font-size:13px;color:#26453a}
+.chip{background:#fff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.tile{background:#dfe4df;border-radius:12px;padding:12px 14px;min-height:76px}
+.tile svg{width:17px;height:17px;stroke:#30443c;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{display:block;font-size:17px;margin-top:6px}.tile small{color:#4a5d55;font-size:12px}
+.head{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:16px 2px 8px}
+.head svg{width:16px;height:16px;stroke:#10241d;fill:none;stroke-width:2}
+.due{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.due div{background:#fbd5d1;border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:12px}
+.due i{width:34px;height:34px;border-radius:50%;background:#b0352c;display:grid;place-items:center;flex:none}
+.due i svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.due small{display:block;color:#5c3a36;font-size:11px}.due b{font-size:13px}
+.issues{display:flex;justify-content:space-between;align-items:center;margin:16px 2px 0;font-weight:700;font-size:15px}
+.issues span.count{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:#e4e8e4;font-size:11px;margin-left:6px}
+.issues a{font-weight:600;font-size:13px;color:#26453a;text-decoration:none}
+#check{width:550px;height:722px;background:#fbfaf6;overflow:hidden;border-radius:0}
+#check .app-bar{font-size:20px;height:64px}
+.field{margin:14px 16px 0;background:#fff;border:1px solid #d9dfd9;border-radius:12px;padding:15px 16px;font-size:18px;color:#3b4c45;display:flex;justify-content:space-between}
+.field.select{font-weight:700;color:#10241d}
+.item{margin:12px 16px 0;background:#fff;border:1px solid #e1e5e1;border-radius:14px;padding:14px 16px}
+.item b{display:block;font-size:18px;margin-bottom:10px}
+.item span{display:inline-block;border:1px solid #c9d2cb;background:#f4f5f1;border-radius:8px;padding:6px 14px;margin-right:8px;font-size:15px}
+</style></head>
+<body>
+<section id="vehicle" class="frame">
+  <div class="app-bar"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span class="grow" data-plate></span><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></div>
+  <div class="content">
+    <div class="banner"><div><b data-plate></b><small>Ford Transit · 2023</small></div><span class="chip" data-t="available"></span></div>
+    <div class="tiles">
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 13l4-4M4 18a9 9 0 1 1 16 0"/></svg><b data-mileage></b><small data-t="mileage"></small></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>Alex Novak</b><small data-t="driver"></small></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 10v5m0 3v.01"/></svg><b>0</b><small data-t="issues"></small></div>
+      <div class="tile"><svg viewBox="0 0 24 24"><path d="M14 7l3 3-8 8H6v-3zM16 5l3 3"/></svg><b data-repairs></b><small data-t="repairs"></small></div>
+    </div>
+    <div class="head"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4m6-4v4"/></svg><span data-t="deadlines"></span></div>
+    <div class="due">
+      <div><i><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6m-6 4h6"/></svg></i><span><small data-t="inspection"></small><b data-date="18"></b></span></div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M14 7l3 3-8 8H6v-3zM16 5l3 3"/></svg></i><span><small data-t="service"></small><b data-service></b></span></div>
+      <div><i><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg></i><span><small data-t="insurance"></small><b data-date="36"></b></span></div>
+    </div>
+    <div class="issues"><span><span data-t="issues"></span><span class="count">0</span></span><a>+ <span data-t="add"></span></a></div>
+  </div>
+</section>
+<section id="check" class="frame">
+  <div class="app-bar"><span data-plate></span>&nbsp;·&nbsp;<span data-t="checks"></span></div>
+  <div class="field select"><span data-t="preTrip"></span><span>▾</span></div>
+  <div class="field"><span data-t="odometer"></span></div>
+  <div class="item"><b data-t="tyres"></b><span data-t="ok"></span><span data-t="fault"></span></div>
+  <div class="item"><b data-t="brakes"></b><span data-t="ok"></span><span data-t="fault"></span></div>
+  <div class="item"><b data-t="lights"></b><span data-t="ok"></span><span data-t="fault"></span></div>
+  <div class="item"><b data-t="mirrors"></b><span data-t="ok"></span><span data-t="fault"></span></div>
+</section>
+<script src="/proto/hero-i18n.js"></script>
+<script>
+// Screenshots capture only the selected frame.
+const params = new URLSearchParams(location.search);
+const lang = params.get('lang') in FLOTARYX_HERO_I18N ? params.get('lang') : 'en';
+const T = FLOTARYX_HERO_I18N[lang];
+document.documentElement.lang = lang;
+const factor = {PLN: 1, GBP: 0.2, EUR: 0.235}[T.currency];
+const number = new Intl.NumberFormat(T.locale);
+const money = new Intl.NumberFormat(T.locale, {style: 'currency', currency: T.currency, maximumFractionDigits: 0});
+const date = new Intl.DateTimeFormat(T.locale, {dateStyle: 'short', timeZone: 'UTC'});
+const distance = km => number.format(lang === 'en' ? Math.round(km * 0.621371 / 10) * 10 : km) + ' ' + T.unit;
+for (const el of document.querySelectorAll('[data-t]')) el.textContent = T[el.dataset.t];
+for (const el of document.querySelectorAll('[data-plate]')) el.textContent = 'FX 2424';
+for (const el of document.querySelectorAll('[data-mileage]')) el.textContent = distance(77590);
+for (const el of document.querySelectorAll('[data-service]')) el.textContent = distance(80000);
+for (const el of document.querySelectorAll('[data-repairs]')) el.textContent = money.format(Math.round(2200 * factor));
+for (const el of document.querySelectorAll('[data-date]')) {
+  el.textContent = date.format(Date.UTC(2026, 11, 13) + Number(el.dataset.date) * 86400000 * 7);
+}
+document.getElementById(params.get('frame') === 'check' ? 'check' : 'vehicle').classList.add('on');
+</script>
+</body></html>
