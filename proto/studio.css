@@ -27,3 +27,16 @@ details{margin-top:14px}summary{cursor:pointer;color:#17634c;font-size:13px;font
 .bar-button{min-height:44px}
 .bar-button{align-content:center}
 body.preview{display:block;background:#f4f5ef}body.preview .rail,body.preview .skip{display:none}body.preview main{max-width:1120px;padding:32px 40px}
+
+/* Keep the translated tab labels visible on phones. Only the pictogram is decorative. */
+@media(max-width:760px){
+  .rail nav button span[data-t]{display:block;font-size:14px;overflow-wrap:anywhere}
+  .rail nav button{min-height:46px}
+  .rail .workspace{max-width:49vw;min-width:0;overflow-wrap:anywhere}
+}
+body.fx-studio:not(.preview) .rail .workspace{background:#194536;color:#f6f3ea;border-color:#53786a}
+body.fx-studio:not(.preview) .rail .workspace small{color:#d2eadf}
+body.fx-studio:not(.preview) .rail nav button[aria-current]{box-shadow:inset 0 -3px #ffb632}
+body.fx-studio:not(.preview) .rail nav button:focus-visible{outline-color:#ffcc65}
+body.fx-studio:not(.preview) .plot{background:repeating-linear-gradient(to top,transparent 0 39px,#345347 39px 40px)}
+.fx-studio .rail nav button{min-height:46px;overflow-wrap:anywhere}
