@@ -226,3 +226,8 @@ html:has(.fx-reduce) { scroll-behavior: auto; }
 @media (max-width: 370px) {
   .fx-home .header-actions, .fx-home .header-entry-actions { gap: 4px; }
 }
+
+/* Keep the film action visible beside the primary Fleet entry. */
+.fx-home .fx-actions .fx-video { background: transparent; color: var(--paper); border: 1px solid #bde9d437; }
+.fx-home .fx-actions .fx-video:hover { background: #366350; }
+.fx-home .fx-actions .fx-video .duration { border-left-color: #bde9d437; }

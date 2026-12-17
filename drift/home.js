@@ -4,18 +4,18 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const lang=document.documentElement.lang;
 const locale=lang==='en'?'en-GB':lang;
 const strings={
-pl:['Kontrola zakończona','Gotowość floty','Obejrzyj film','Wybierz moduł','Paralaksa','Dane przykładowe','Centrum pomocy','p.p.'],
-en:['Check complete','Fleet readiness','Watch film','Choose a module','Parallax','Sample data','Help centre','pp'],
-de:['Kontrolle beendet','Flottenbereitschaft','Film ansehen','Modul wählen','Parallaxe','Beispieldaten','Hilfezentrum','PP'],
-sk:['Kontrola dokončená','Pripravenosť flotily','Pozrieť film','Vybrať modul','Paralaxa','Ukážkové údaje','Centrum pomoci','p. b.'],
-cs:['Kontrola dokončena','Připravenost flotily','Přehrát video','Vybrat modul','Paralaxa','Ukázková data','Centrum nápovědy','p. b.'],
-hu:['Ellenőrzés kész','Flottakészültség','Film lejátszása','Modul kiválasztása','Parallaxis','Mintaadatok','Súgóközpont','szp.'],
-ro:['Verificare încheiată','Disponibilitatea flotei','Vezi filmul','Alege modulul','Paralaxă','Date demonstrative','Centru de ajutor','p.p.'],
-es:['Revisión completada','Flota disponible','Ver vídeo','Elegir módulo','Paralaje','Datos de ejemplo','Centro de ayuda','p. p.'],
-fr:['Contrôle terminé','Flotte disponible','Voir le film','Choisir un module','Parallaxe','Données fictives','Centre d’aide','pts'],
-it:['Controllo completato','Flotta disponibile','Guarda il video','Scegli il modulo','Parallasse','Dati di esempio','Centro assistenza','p.p.'],
-uk:['Огляд завершено','Готовність автопарку','Переглянути відео','Вибрати модуль','Паралакс','Приклад даних','Довідковий центр','в. п.'],
-pt:['Verificação concluída','Frota disponível','Ver vídeo','Escolher módulo','Paralaxe','Dados de exemplo','Centro de ajuda','p.p.']
+pl:["Kontrola zakończona", "Gotowość floty", "Obejrzyj film", "Zarządzaj flotą", "Paralaksa", "Dane przykładowe", "Centrum pomocy", "p.p."],
+en:["Check complete", "Fleet readiness", "Watch film", "Manage your fleet", "Parallax", "Sample data", "Help centre", "pp"],
+de:["Kontrolle beendet", "Flottenbereitschaft", "Film ansehen", "Flotte verwalten", "Parallaxe", "Beispieldaten", "Hilfezentrum", "PP"],
+sk:["Kontrola dokončená", "Pripravenosť flotily", "Pozrieť film", "Spravovať flotilu", "Paralaxa", "Ukážkové údaje", "Centrum pomoci", "p. b."],
+cs:["Kontrola dokončena", "Připravenost flotily", "Přehrát video", "Spravovat flotilu", "Paralaxa", "Ukázková data", "Centrum nápovědy", "p. b."],
+hu:["Ellenőrzés kész", "Flottakészültség", "Film lejátszása", "Flotta kezelése", "Parallaxis", "Mintaadatok", "Súgóközpont", "szp."],
+ro:["Verificare încheiată", "Disponibilitatea flotei", "Vezi filmul", "Gestionează flota", "Paralaxă", "Date demonstrative", "Centru de ajutor", "p.p."],
+es:["Revisión completada", "Flota disponible", "Ver vídeo", "Gestionar flota", "Paralaje", "Datos de ejemplo", "Centro de ayuda", "p. p."],
+fr:["Contrôle terminé", "Flotte disponible", "Voir le film", "Gérer votre flotte", "Parallaxe", "Données fictives", "Centre d’aide", "pts"],
+it:["Controllo completato", "Flotta disponibile", "Guarda il video", "Gestisci la flotta", "Parallasse", "Dati di esempio", "Centro assistenza", "p.p."],
+uk:["Огляд завершено", "Готовність автопарку", "Переглянути відео", "Керувати автопарком", "Паралакс", "Приклад даних", "Довідковий центр", "в. п."],
+pt:["Verificação concluída", "Frota disponível", "Ver vídeo", "Gerir a frota", "Paralaxe", "Dados de exemplo", "Centro de ajuda", "p.p."]
 };
 const [done,ready,film,pick,motion,sample,help,growth]=strings[lang]||strings.en;
 const mapping={done,ready,film,pick,motion,sample,growth:'+4 '+growth};
