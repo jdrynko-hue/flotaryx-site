@@ -87,7 +87,7 @@ p + p { margin-block-start: .7rem; }
 .hero-lead { color: var(--muted); max-width: 55ch; margin-block: 1.4rem clamp(30px, 5vw, 62px); font-size: clamp(1rem, 1.9vw, 1.25rem); }
 .hero h1, .hero-lead { text-align: center; margin-inline: auto; }
 .module-grid, .price-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.hero .module-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.hero .module-grid { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); }
 .feature-grid, .plan-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .role-grid { margin-block-start: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .module { min-inline-size: 0; display: flex; flex-direction: column; align-items: center; text-align: center; border-radius: 22px; padding: clamp(21px, 4vw, 42px); }
@@ -98,6 +98,10 @@ p + p { margin-block-start: .7rem; }
 .module-fleet p { color: var(--muted-on-dark); }
 .module-fleet .button { background: var(--amber); color: var(--ink); }
 .module-garage { color: var(--ink); background: var(--amber); }
+.module-personal { color: var(--ink); background: var(--cream); }
+.module-personal .button { background: var(--ink); color: var(--white); }
+.module-garage, .module-personal { padding: clamp(20px, 2.4vw, 36px); }
+:is(.module-garage, .module-personal) h2 { font-size: clamp(2rem, 3.7vw, 3.5rem); }
 .hero .trial { font-size: .875rem; font-weight: 700; }
 .section { padding: clamp(47px, 8vw, 106px) 0; border-block-start: 1px solid var(--line); }
 .section-lead { margin-block-start: 12px; color: var(--muted); max-width: 56ch; }
@@ -171,6 +175,10 @@ p + p { margin-block-start: .7rem; }
 @media(max-width:1050px) {
   .nav-wide-login { display: none; }
   .nav-compact-login { display: inline-flex; min-inline-size: 44px; padding-inline: .65rem; }
+}
+@media(min-width:761px) and (max-width:1050px) {
+  .hero .module-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  .module-fleet { grid-row: span 2; }
 }
 @media(max-width:760px) {
   .calc { grid-template-columns: 1fr; }
