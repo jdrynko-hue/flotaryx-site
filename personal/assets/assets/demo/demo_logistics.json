@@ -1,0 +1,27 @@
+{
+  "fleet": "Demo Logistics",
+  "markets": [
+    {"id": "PL", "language": "pl", "currency": "PLN", "unit": "km", "repairCosts": 1800},
+    {"id": "GB", "language": "en", "currency": "GBP", "unit": "mi", "repairCosts": 360},
+    {"id": "DE", "language": "de", "currency": "EUR", "unit": "km", "repairCosts": 420},
+    {"id": "NL", "language": "en", "currency": "EUR", "unit": "km", "repairCosts": 420},
+    {"id": "FR", "language": "fr", "currency": "EUR", "unit": "km", "repairCosts": 420},
+    {"id": "IE", "language": "en", "currency": "EUR", "unit": "km", "repairCosts": 420}
+  ],
+  "drivers": ["D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08"],
+  "vehicles": [
+    {"id": "V01", "km": 82000, "driver": "D01", "service": false},
+    {"id": "V02", "km": 56400, "driver": "D02", "service": false},
+    {"id": "V03", "km": 112930, "driver": "D03", "service": false},
+    {"id": "V04", "km": 94560, "driver": "D04", "service": true},
+    {"id": "V05", "km": 42001, "driver": "D05", "service": false},
+    {"id": "V06", "km": 63114, "driver": "D06", "service": false},
+    {"id": "V07", "km": 122200, "driver": "D07", "service": false},
+    {"id": "V08", "km": 29500, "driver": "D08", "service": false},
+    {"id": "V09", "km": 40100, "driver": null, "service": false},
+    {"id": "V10", "km": 110940, "driver": null, "service": true},
+    {"id": "V11", "km": 76000, "driver": null, "service": false},
+    {"id": "V12", "km": 16500, "driver": null, "service": false}
+  ],
+  "workshops": [{"name": "Demo Garage", "vehiclesInService": ["V04", "V10"]}]
+}
