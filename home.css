@@ -218,10 +218,3 @@ p + p { margin-block-start: .7rem; }
 .dark .price-currencies button[aria-pressed="true"] { background: var(--amber); color: var(--ink); }
 .price-currencies button:focus-visible { outline: 3px solid #008575; outline-offset: 1px; }
 .dark .price-currencies button:focus-visible { outline-color: white; }
-.price-buyer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 16px; margin-top: 16px; }
-.price-buyer[hidden] { display: none; }
-.price-buyer .price-currencies { margin-top: 0; }
-.price-country { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; font-size: .93rem; }
-.price-country select { font: inherit; color: inherit; background: transparent; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; max-width: 16rem; }
-.price-country select:disabled { opacity: .55; }
-.price-country option { color: #111; }
