@@ -47573,14 +47573,6 @@ switch(r){case"GB":s="GBP"
 break
 case"PL":s="PLN"
 break
-case"CZ":s="CZK"
-break
-case"HU":s="HUF"
-break
-case"RO":s="RON"
-break
-case"UA":s="UAH"
-break
 default:s=B.kf.al(r)?"EUR":null
 break}return s},
 bNG(a){var s
