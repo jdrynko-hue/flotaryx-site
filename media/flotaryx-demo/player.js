@@ -44,7 +44,9 @@ function loadVoice() {
     if (requestedTime > 0) video.currentTime = Math.min(requestedTime, video.duration - 0.05);
     if (shouldPlay) video.play().catch(() => {});
   };
-  video.src = new URL(`flotaryx-ad-${mediaVoice}.mp4`, mediaBase).href;
+  const useWebM = mediaVoice === 'en' && video.canPlayType('video/webm; codecs="vp9, opus"');
+  const extension = useWebM ? 'webm' : 'mp4';
+  video.src = new URL(`flotaryx-ad-${mediaVoice}.${extension}`, mediaBase).href;
 }
 
 for (const button of document.querySelectorAll('[data-open-film]')) {
