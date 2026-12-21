@@ -1,0 +1,95 @@
+.product-demo {
+  color: #f6f3ea;
+}
+
+.product-demo-heading {
+  max-width: 43rem;
+  margin-bottom: clamp(1rem, 3vw, 1.75rem);
+}
+
+.product-demo-heading h2 {
+  margin: 0 0 .6rem;
+  color: #f6f3ea;
+}
+
+.product-demo-heading p,
+.product-demo-steps p {
+  margin: 0;
+  line-height: 1.55;
+  color: #d5e2dc;
+}
+
+.product-demo-split,
+.product-demo-personal,
+.product-demo-steps {
+  display: grid;
+  gap: clamp(.9rem, 2.5vw, 1.5rem);
+}
+
+.product-demo-split {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  align-items: center;
+}
+
+.product-demo-personal {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-demo figure {
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid #d4dfd9;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(14, 31, 26, .08);
+}
+
+.product-demo figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.product-demo-cta {
+  display: inline-flex;
+  margin-top: 1.2rem;
+}
+
+.product-demo-steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding-inline-start: 1.6rem;
+}
+
+.product-demo-steps li {
+  min-width: 0;
+  padding: 1rem 1.15rem;
+  margin-inline-start: .35rem;
+  border: 1px solid #d4dfd9;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.product-demo-steps li::marker {
+  color: #f0b754;
+  font-weight: 800;
+}
+
+.product-demo-steps h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.1rem;
+  color: #152c25;
+}
+
+.product-demo-steps p {
+  color: #40564d;
+}
+
+@media (max-width: 760px) {
+  .product-demo-split,
+  .product-demo-personal,
+  .product-demo-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
