@@ -38,9 +38,55 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"4d35714800b9266b6693a58e1225ecd7e9e45ed7","wasmHashes":{"skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","wimp.wasm":"01d9aac38a88f55db167d4318932f568a421a1a402b13585789bedecf5f731fd","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}],"useLocalCanvasKit":true};
+_flutter.buildConfig = {"engineRevision":"4d35714800b9266b6693a58e1225ecd7e9e45ed7","wasmHashes":{"wimp.wasm":"01d9aac38a88f55db167d4318932f568a421a1a402b13585789bedecf5f731fd","webparagraph/canvaskit.wasm":"01f0337c620a2afe20b92578ab5ec8db8e5bb6eccdef751d30bac9d1d683988e","skwasm_heavy.wasm":"7f038b46cf04e0237a80a506cfab62af7195d487a4a00949c99274737a88373b","skwasm.wasm":"eee8d9962314004a929380cfcc44ccdec7319710647529265fb9abd3a05cc2a7","chromium/canvaskit.wasm":"e269e717aad848981ed07db8573b4f7923ccd557d2e696f2944f541f4ff3df9f","canvaskit.wasm":"f3c2ff164f324217ebe1d84900110e425c0195fc63f34e8b58de842a047e0c1c"},"builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"main.dart.js"},{}],"useLocalCanvasKit":true};
 
 
 _flutter.loader.load({
   config: {fontFallbackBaseUrl: new URL('assets/fonts/fallback/', document.baseURI).href},
 });
+
+window.flotaryxSetOfflineInspectionShell = (() => {
+  let currentOperation = Promise.resolve();
+
+  async function configure(enabled) {
+    if (!navigator.serviceWorker || !window.caches) return;
+    const scope = new URL('./', document.baseURI);
+    const worker = new URL('flotaryx_offline_worker.js', scope);
+    const cachePrefix = 'flotaryx-inspection-shell:' + scope.pathname + ':';
+    const registration = await navigator.serviceWorker.getRegistration(scope.href);
+    const current = registration?.active || registration?.waiting || registration?.installing;
+    const ownsScope = registration?.scope === scope.href &&
+      current && new URL(current.scriptURL).pathname === worker.pathname;
+    if (!enabled) {
+      if (ownsScope) await registration.unregister();
+      for (const name of await caches.keys()) {
+        if (name.startsWith(cachePrefix)) await caches.delete(name);
+      }
+      return;
+    }
+    if (registration?.scope === scope.href && !ownsScope) return;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    let manifest;
+    try {
+      const response = await fetch(new URL('offline-inspection-manifest.json', scope), {
+        cache: 'no-store', signal: controller.signal,
+      });
+      if (!response.ok) return;
+      manifest = await response.json();
+    } finally {
+      clearTimeout(timeout);
+    }
+    if (!/^[a-f0-9]{40}$/.test(manifest.build ?? '')) return;
+    worker.searchParams.set('build', manifest.build);
+    if (current?.scriptURL !== worker.href) {
+      await navigator.serviceWorker.register(worker, {scope: scope.pathname, updateViaCache: 'none'});
+    }
+  }
+
+  return (enabled) => {
+    const operation = currentOperation.then(() => configure(enabled));
+    currentOperation = operation.catch(() => {});
+    return operation;
+  };
+})();

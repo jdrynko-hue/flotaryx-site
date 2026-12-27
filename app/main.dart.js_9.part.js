@@ -1,66 +1,66 @@
 ((a,b)=>{a[b]=a[b]||{}})(self,"$__dart_deferred_initializers__")
 $__dart_deferred_initializers__.current=function(a,b,c,$){var J,A,B,C={
-atm(d,e){var x=0,w=A.n(y.o),v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f
-var $async$atm=A.j(function(a0,a1){if(a0===1)return A.k(a1,w)
-for(;;)switch(x){case 0:h=new A.nr(e)
-g=$.xI()
+atV(d,e){var x=0,w=A.n(y.o),v,u,t,s,r,q,p,o,n,m,l,k,j,i,h,g,f
+var $async$atV=A.j(function(a0,a1){if(a0===1)return A.k(a1,w)
+for(;;)switch(x){case 0:h=new A.nF(e)
+g=$.y0()
 x=3
-return A.f(g.er("assets/fonts/NotoSans-Regular.ttf"),$async$atm)
+return A.f(g.es("assets/fonts/NotoSans-Regular.ttf"),$async$atV)
 case 3:f=a1
 x=4
-return A.f(g.er("assets/fonts/NotoSans-Bold.ttf"),$async$atm)
+return A.f(g.es("assets/fonts/NotoSans-Bold.ttf"),$async$atV)
 case 4:g=a1
 u=y.l.a(d.h(0,"other_party"))
 if(u==null){t=y.b
-u=A.D(t,t)}t=h.$1(B.nn)
+u=A.C(t,t)}t=h.$1(B.nx)
 s=d.h(0,"registration")
-r=h.$1(B.no)
+r=h.$1(B.ny)
 q=d.h(0,"driver_name")
-p=h.$1(B.Bc)
+p=h.$1(B.Bm)
 o=d.h(0,"occurred_at")
-n=h.$1(B.np)
+n=h.$1(B.nz)
 m=d.h(0,"place")
-l=h.$1(B.ui)
-k=J.e(d.h(0,"injured"),!0)?h.$1(B.nq):h.$1(B.nr)
-j=A.B([t,s,r,q,p,o,n,m,l,k,h.$1(B.ns),d.h(0,"circumstances"),h.$1(B.nt),d.h(0,"damage"),h.$1(B.uj),u.h(0,"name"),h.$1(B.uk),u.h(0,"vehicle"),h.$1(B.ul),u.h(0,"insurer"),h.$1(B.um),u.h(0,"policy"),h.$1(B.nu),d.h(0,"witnesses"),h.$1(B.un),h.WL(A.bi(d.h(0,"status")))],y.w,y.b)
-i=A.ayF(null,A.aYp(new A.ox(f,null),new A.ox(g,null)),null)
-i.QP(A.aN7(new C.bGd(j),null,new C.bGe(h),null,20,null))
-v=i.hR()
+l=h.$1(B.ut)
+k=J.e(d.h(0,"injured"),!0)?h.$1(B.nA):h.$1(B.nB)
+j=A.B([t,s,r,q,p,o,n,m,l,k,h.$1(B.nC),d.h(0,"circumstances"),h.$1(B.nD),d.h(0,"damage"),h.$1(B.uu),u.h(0,"name"),h.$1(B.uv),u.h(0,"vehicle"),h.$1(B.uw),u.h(0,"insurer"),h.$1(B.ux),u.h(0,"policy"),h.$1(B.nE),d.h(0,"witnesses"),h.$1(B.uy),h.Xc(A.bn(d.h(0,"status")))],y.w,y.b)
+i=A.azg(null,A.aZ8(new A.oL(f,null),new A.oL(g,null)),null)
+i.Rh(A.aNR(new C.bIK(j),null,new C.bIL(h),null,20,null))
+v=i.hT()
 x=1
 break
 case 1:return A.l(v,w)}})
-return A.m($async$atm,w)},
-atK(d,e,f){var x=0,w=A.n(y.v),v,u,t,s
-var $async$atK=A.j(function(g,h){if(g===1)return A.k(h,w)
+return A.m($async$atV,w)},
+auk(d,e,f){var x=0,w=A.n(y.v),v,u,t,s
+var $async$auk=A.j(function(g,h){if(g===1)return A.k(h,w)
 for(;;)switch(x){case 0:if(!f.$0()){x=1
-break}u=A.a4(d.h(0,"id"))
-t=A.bt("^[0-9a-f-]{36}$",!0,!1)
-if(!t.b.test(u))throw A.h(D.afB)
+break}u=A.a6(d.h(0,"id"))
+t=A.bm("^[0-9a-f-]{36}$",!0,!1)
+if(!t.b.test(u))throw A.h(D.agq)
 x=3
-return A.f(C.atm(d,e),$async$atK)
+return A.f(C.atV(d,e),$async$auk)
 case 3:s=h
 if(!f.$0()){x=1
 break}x=4
-return A.f(new A.mz().Lm(s,"pdf",B.yy,"flotaryx-accident-"+u),$async$atK)
+return A.f(new A.mJ().LH(s,"pdf",B.yI,"flotaryx-accident-"+u),$async$auk)
 case 4:case 1:return A.l(v,w)}})
-return A.m($async$atK,w)},
-bGe:function bGe(d){this.a=d},
-bGd:function bGd(d){this.a=d}},D
+return A.m($async$auk,w)},
+bIL:function bIL(d){this.a=d},
+bIK:function bIK(d){this.a=d}},D
 J=c[1]
 A=c[0]
 B=c[2]
 C=a.updateHolder(c[6],C)
 D=c[13]
 var z=a.updateTypes([])
-C.bGe.prototype={
-$1(d){return A.bKD(0,this.a.$1(B.Bd))},
-$S:1162}
-C.bGd.prototype={
+C.bIL.prototype={
+$1(d){return A.bNp(0,this.a.$1(B.Bn))},
+$S:1183}
+C.bIK.prototype={
 $1(d){var x,w,v,u=null,t=y.u,s=A.b([],t)
-for(x=this.a,x=new A.cx(x,A.t(x).i("cx<1,2>")).gU(0);x.q();){w=x.d
+for(x=this.a,x=new A.cy(x,A.u(x).i("cy<1,2>")).gS(0);x.q();){w=x.d
 v=w.b
-if(typeof v=="string"&&v.length!==0)B.i.M(s,A.b([A.jS(w.a,u,A.HL(u,u,u,u,u,u,u,u,u,B.fo,u,u,u,u,B.fR,u,!0,u,u,u,u),u,u),new A.Q0(v,u)],t))}return s},
-$S:145};(function inheritance(){var x=a.inheritMany
-x(A.k4,[C.bGe,C.bGd])})()
-var y={u:A.ag("E<e2>"),w:A.ag("d"),o:A.ag("cZ"),b:A.ag("@"),l:A.ag("ae<@,@>?"),v:A.ag("~")};(function constants(){D.afB=new A.aj("Invalid report ID",null,null)})()};
-(a=>{a["428SG57sSoDAjf+vD0uQK6vUG7I="]=a.current})($__dart_deferred_initializers__);
+if(typeof v=="string"&&v.length!==0)B.h.L(s,A.b([A.jY(w.a,u,A.I1(u,u,u,u,u,u,u,u,u,B.fr,u,u,u,u,B.fU,u,!0,u,u,u,u),u,u),new A.Qk(v,u)],t))}return s},
+$S:131};(function inheritance(){var x=a.inheritMany
+x(A.kb,[C.bIL,C.bIK])})()
+var y={u:A.ag("G<e3>"),w:A.ag("d"),o:A.ag("cK"),b:A.ag("@"),l:A.ag("ad<@,@>?"),v:A.ag("~")};(function constants(){D.agq=new A.ah("Invalid report ID",null,null)})()};
+(a=>{a["ioeiMjUkLiFL7U2rhie8RHHVWYQ="]=a.current})($__dart_deferred_initializers__);
