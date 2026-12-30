@@ -82,3 +82,4 @@ body.fx-studio.preview { background: #f4f5ef; color: #163129; --ink:#14392f; --l
 .fx-garage :is(.eb,.c .n,.g .n,.b .n) { color: var(--night); }
 
 .fx-legal footer { color: var(--soft); }
+.fx-legal .paper { overflow-wrap: anywhere; hyphens: auto; }

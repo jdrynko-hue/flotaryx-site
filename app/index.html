@@ -18,8 +18,26 @@
     the `--base-href` argument provided to `flutter build`.
   -->
   <base href="/app/">
+  <link rel="preload" href="main.dart.js" as="script">
 
   <meta charset="UTF-8">
+  <script>
+    // Wait for the entry download before overlapping the largest fonts with
+    // Dart startup. Match Flutter's fetch so it reuses both responses.
+    document.querySelector('link[rel="preload"][href="main.dart.js"][as="script"]')
+      ?.addEventListener('load', () => {
+        if (navigator.connection?.saveData) return;
+        for (const weight of ['Regular', 'Bold']) {
+          const link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'fetch';
+          link.crossOrigin = 'anonymous';
+          link.fetchPriority = 'low';
+          link.href = 'assets/assets/fonts/NotoSans-' + weight + '.ttf';
+          document.head.appendChild(link);
+        }
+      }, {once: true});
+  </script>
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Flotaryx – a fleet management platform for cars, vans, trucks, taxis and mixed fleets.">
 
@@ -56,6 +74,113 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <!-- Static fallback shared by both standalone Flutter templates. -->
+  <template id="flotaryx-startup-error">
+    <style>
+      #flotaryx-retry { color: #0e1f1a; background: #f6f3ea; position: fixed; inset: 0; z-index: 10; overflow: auto; font: 1rem/1.5 system-ui, sans-serif; }
+      #flotaryx-retry section { max-width: 27rem; margin: 12vh auto 0; padding: 1.5rem; overflow-wrap: anywhere; }
+      #flotaryx-retry h1 { font-size: 1.25rem; }
+      #flotaryx-retry button { padding: .75rem 1.25rem; min-height: 48px; max-width: 100%; border: 0; border-radius: .65rem; font: inherit; background: #0d473a; color: white; cursor: pointer; }
+      #flotaryx-retry button:focus-visible { outline: 3px solid #0d473a; outline-offset: 4px; }
+    </style>
+    <main id="flotaryx-retry">
+      <section>
+        <strong>Flotaryx</strong>
+        <div role="alert"><h1 id="flotaryx-reason"></h1></div>
+        <button type="button" aria-describedby="flotaryx-reason"></button>
+      </section>
+    </main>
+  </template>
+  <script>
+    (() => {
+      const paused = [];
+      const stopListening = () => {
+        window.removeEventListener('error', failed, true);
+        window.removeEventListener('flotaryx-startup-failed', failed);
+      };
+      // An entry script failed to download, or Dart reported a failed start.
+      // Never react to a slow load, unrelated error or deferred library.
+      const failed = event => {
+        const started = event.type === 'flotaryx-startup-failed';
+        if (!started) {
+          const target = event.target;
+          if (!(target instanceof HTMLScriptElement)) return;
+          if (!['flutter_bootstrap.js', 'main.dart.js'].some(
+            file => target.src === new URL(file, document.baseURI).href
+          )) return;
+        }
+        stopListening();
+        const copy = new Map([
+          ['pl', ['Nie udało się wczytać aplikacji. Sprawdź połączenie z internetem.', 'Spróbuj ponownie', 'Nie udało się uruchomić aplikacji.']],
+          ['en', ['The app could not load. Check your internet connection.', 'Try again', 'The app could not start.']],
+          ['de', ['Die App konnte nicht geladen werden. Prüfe deine Internetverbindung.', 'Erneut versuchen', 'Die App konnte nicht gestartet werden.']],
+          ['sk', ['Aplikáciu sa nepodarilo načítať. Skontrolujte pripojenie na internet.', 'Skúsiť znova', 'Aplikáciu sa nepodarilo spustiť.']],
+          ['cs', ['Aplikaci se nepodařilo načíst. Zkontrolujte připojení k internetu.', 'Zkusit znovu', 'Aplikaci se nepodařilo spustit.']],
+          ['hu', ['Az alkalmazás nem töltődött be. Ellenőrizze az internetkapcsolatot.', 'Újra', 'Az alkalmazás nem indult el.']],
+          ['ro', ['Aplicația nu s-a încărcat. Verifică conexiunea la internet.', 'Încearcă din nou', 'Aplicația nu a pornit.']],
+          ['es', ['No se pudo cargar la aplicación. Comprueba la conexión a internet.', 'Volver a intentarlo', 'No se pudo iniciar la aplicación.']],
+          ['fr', ['Impossible de charger l’application. Vérifiez votre connexion Internet.', 'Réessayer', 'Impossible de démarrer l’application.']],
+          ['it', ['Impossibile caricare l’app. Verifica la connessione a Internet.', 'Riprova', 'Impossibile avviare l’app.']],
+          ['uk', ['Не вдалося завантажити застосунок. Перевірте підключення до інтернету.', 'Спробувати ще раз', 'Не вдалося запустити застосунок.']],
+          ['pt', ['Não foi possível carregar a aplicação. Verifique a ligação à Internet.', 'Tentar novamente', 'Não foi possível iniciar a aplicação.']],
+        ]);
+        const requested = new URLSearchParams(location.search).get('lang');
+        const locale = [requested, navigator.language]
+          .map(value => (value || '').toLowerCase().split(/[-_]/)[0])
+          .find(code => copy.has(code)) || 'en';
+        const [message, label, startupMessage] = copy.get(locale);
+        if (!document.querySelector('meta[name="viewport"]')) {
+          const viewport = document.createElement('meta');
+          viewport.name = 'viewport';
+          viewport.content = 'width=device-width, initial-scale=1';
+          document.head.appendChild(viewport);
+        }
+        const view = document.getElementById('flotaryx-startup-error').content.cloneNode(true);
+        const button = view.querySelector('button');
+        view.querySelector('main').lang = locale;
+        view.querySelector('h1').textContent = started ? startupMessage : message;
+        button.textContent = label;
+        button.addEventListener('click', () => {
+          if (!started) return location.reload();
+          // Initialization may already have consumed an Auth callback.
+          // Leave the portal, workshop and invitation parameters intact.
+          const next = new URL(location.href);
+          const fragment = new URLSearchParams(next.hash.slice(1));
+          const keys = ['code', 'access_token', 'refresh_token', 'expires_at',
+            'expires_in', 'token_type', 'error', 'error_code', 'error_description',
+            'token_hash', 'provider_token', 'provider_refresh_token'];
+          if (!keys.some(key => next.searchParams.has(key) || fragment.has(key))) {
+            return location.reload();
+          }
+          for (const key of [...keys, 'type']) next.searchParams.delete(key);
+          next.hash = '';
+          location.replace(next.href);
+        }, {once: true});
+        document.getElementById('flotaryx-loading')?.remove();
+        if (started) {
+          // The engine may have mounted a focusable accessibility placeholder
+          // even though Dart stopped before presenting the first frame.
+          for (const element of document.querySelectorAll('flutter-view, flt-semantics-placeholder')) {
+            if (!element.inert) {
+              element.inert = true;
+              paused.push(element);
+            }
+          }
+        }
+        document.body.appendChild(view);
+        button.focus();
+        if (started) event.preventDefault();
+      };
+      window.addEventListener('error', failed, true);
+      window.addEventListener('flotaryx-startup-failed', failed);
+      window.addEventListener('flutter-first-frame', () => {
+        stopListening();
+        for (const element of paused) element.inert = false;
+        document.getElementById('flotaryx-retry')?.remove();
+      }, {once: true});
+    })();
+  </script>
+  <!-- End static fallback. -->
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
