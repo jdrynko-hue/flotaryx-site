@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verträge hier kündigen – Flotaryx</title>
+<meta name="description" content="Kündigen Sie Ihren Vertrag über Flotaryx Fleet, Garage oder Personal online, ohne Anmeldung.">
+<link rel="canonical" href="https://flotaryx.com/kuendigen/"><link rel="icon" href="/favicon.png">
+<style>
+:root{--ink:#102a43;--muted:#4f677c;--line:#d9e6ef;--action:#0b5cab;--error:#a61b1b}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f8fc;color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--action)}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header div{max-width:760px;margin:auto;padding:16px 18px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+.brand{font-weight:800;font-size:21px;color:var(--ink);text-decoration:none}
+main{max-width:760px;margin:24px auto 48px;padding:0 14px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,36px)}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:0 0 12px;overflow-wrap:anywhere;hyphens:auto}
+h1:focus{outline:none}
+p{margin:0 0 14px}
+.field,fieldset{margin:0 0 20px;padding:0;border:0;min-width:0}
+label,legend{font-weight:650;padding:0}
+.hint,.note{color:var(--muted);font-size:15px;font-weight:400;display:block}
+input[type=text],input[type=email],input[type=date],textarea{display:block;width:100%;margin-top:6px;padding:12px;font:inherit;color:inherit;background:#fff;border:1px solid #6d8296;border-radius:9px}
+textarea{min-height:120px;resize:vertical}
+.choice{display:flex;gap:11px;align-items:flex-start;padding:10px 0;font-weight:400;min-height:44px}
+.choice input{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--action)}
+button{font:inherit;font-weight:700;border-radius:10px;padding:13px 22px;min-height:48px;border:2px solid var(--action);background:var(--action);color:#fff;cursor:pointer}
+button.second{background:#fff;color:var(--action)}
+button:disabled{opacity:.6;cursor:default}
+:is(a,button,input,textarea):focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.error{color:var(--error);font-weight:650;display:block;margin-top:6px}
+.error:empty{display:none}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--error);border-width:2px}
+.failed{border:2px solid var(--error);border-radius:10px;padding:14px;margin:0 0 20px}
+.failed p:last-child{margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#f3f8fc;border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 20px}
+.buttons{display:flex;flex-wrap:wrap;gap:12px}
+footer{max-width:760px;margin:auto;padding:0 18px 32px;color:var(--muted);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}
+[hidden]{display:none!important}
+@media print{header,footer,.buttons{display:none}body{background:#fff}.paper{border:0}}
+</style></head>
+<body>
+<header><div><a class="brand" href="/de/">Flotaryx</a><a href="/de/">Zur Startseite</a></div></header>
+<main><div class="paper">
+<section id="ask">
+<h1>Verträge hier kündigen</h1>
+<p>Hier kündigen Sie Ihren Vertrag über Flotaryx Fleet, Garage oder Personal. Eine Anmeldung ist nicht nötig. Sie erhalten sofort eine Bestätigung mit Datum und Uhrzeit.</p>
+<p class="note">Sie haben erst vor höchstens 14 Tagen gekauft und möchten den Vertrag widerrufen? Schreiben Sie an <a href="mailto:support@flotaryx.com">support@flotaryx.com</a>.</p>
+<noscript><p class="failed">Dieses Formular braucht JavaScript. Sie können auch per E-Mail an support@flotaryx.com kündigen.</p></noscript>
+<form id="form" novalidate>
+<fieldset id="product-field" role="radiogroup" aria-required="true" aria-describedby="product-error"><legend>Welchen Vertrag möchten Sie kündigen?</legend>
+<label class="choice"><input type="radio" name="product" value="fleet" required>Flotaryx Fleet</label>
+<label class="choice"><input type="radio" name="product" value="garage">Flotaryx Garage</label>
+<label class="choice"><input type="radio" name="product" value="personal">Flotaryx Personal</label>
+<span class="error" id="product-error"></span></fieldset>
+<div class="field"><label for="name">Vor- und Nachname</label>
+<input type="text" id="name" name="name" maxlength="120" autocomplete="name" required aria-describedby="name-error"><span class="error" id="name-error"></span></div>
+<div class="field"><label for="email">E-Mail-Adresse, mit der Sie gekauft haben</label><span class="hint" id="email-hint">Damit finden wir Ihren Vertrag. An diese Adresse geht auch die Bestätigung.</span>
+<input type="email" id="email" name="email" maxlength="254" autocomplete="email" required aria-describedby="email-hint email-error"><span class="error" id="email-error"></span></div>
+<div class="field"><label for="reference">Rechnungsnummer oder Name von Firma, Fuhrpark oder Werkstatt (freiwillig)</label><span class="hint" id="reference-hint">Hilft, wenn Sie mehrere Verträge haben.</span>
+<input type="text" id="reference" name="reference" maxlength="120" aria-describedby="reference-hint reference-error"><span class="error" id="reference-error"></span></div>
+<fieldset><legend>Art der Kündigung</legend>
+<label class="choice"><input type="radio" name="type" value="ordinary" checked><span>Ordentliche Kündigung<span class="hint">Ohne Angabe von Gründen.</span></span></label>
+<label class="choice"><input type="radio" name="type" value="extraordinary"><span>Außerordentliche Kündigung<span class="hint">Aus einem wichtigen Grund, den Sie angeben.</span></span></label></fieldset>
+<div class="field" id="reason-field" hidden><label for="reason">Grund der außerordentlichen Kündigung</label>
+<textarea id="reason" name="reason" maxlength="2000" aria-describedby="reason-error"></textarea><span class="error" id="reason-error"></span></div>
+<fieldset><legend>Wann soll der Vertrag enden?</legend>
+<label class="choice"><input type="radio" name="when" value="soonest" checked>Zum nächstmöglichen Zeitpunkt</label>
+<label class="choice"><input type="radio" name="when" value="day">An einem bestimmten Tag</label></fieldset>
+<div class="field" id="end-field" hidden><label for="end">Der Vertrag soll enden am</label>
+<input type="date" id="end" name="end" aria-describedby="end-error"><span class="error" id="end-error"></span></div>
+<div class="failed" id="failed" role="alert" hidden><p id="failed-text"></p><p><a id="failed-mail" href="mailto:support@flotaryx.com">Kündigung stattdessen per E-Mail senden</a></p></div>
+<button type="submit" id="send">jetzt kündigen</button>
+<p class="note" style="margin-top:14px">Wir verwenden Ihre Angaben nur, um diese Kündigung zu bearbeiten und nachzuweisen. Mehr dazu in der <a href="/legal/de/privacy/">Datenschutzerklärung</a>.</p>
+</form></section>
+<section id="done" hidden>
+<h1 id="done-title" tabindex="-1">Ihre Kündigung ist eingegangen</h1>
+<p>Das haben Sie erklärt:</p>
+<pre id="receipt"></pre>
+<p>Speichern Sie diese Bestätigung. Wir senden sie auch an Ihre E-Mail-Adresse. Kommt dort nach einer Stunde nichts an, prüfen Sie den Spam-Ordner. Ihre Kündigung gilt trotzdem als eingegangen.</p>
+<p>Wir ordnen die Kündigung Ihrem Vertrag zu und teilen Ihnen den genauen Tag des Vertragsendes per E-Mail mit. Maßgeblich ist der Zeitpunkt des Eingangs.</p>
+<div class="buttons"><button type="button" id="save">Bestätigung herunterladen</button><button type="button" class="second" id="print">Drucken</button></div>
+</section>
+</div></main>
+<footer><nav aria-label="Rechtliches"><a href="/legal/de/terms/">Nutzungsbedingungen</a><a href="/legal/de/privacy/">Datenschutzerklärung</a><a href="mailto:support@flotaryx.com">support@flotaryx.com</a></nav>ELVA LTD, 23–27 King Street, Luton, LU1 2DW, England</footer>
+<script src="/kuendigen/form.js"></script>
+</body></html>
