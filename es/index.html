@@ -38,8 +38,10 @@
   <link rel="stylesheet" href="/media/flotaryx-demo/home.css?v=31-2">
 <link rel="stylesheet" href="/proto/proto.css">
   <link rel="stylesheet" href="/media/product-demos/home.css">
+  <style>/* Required on German pages (BGB 312k). Other languages link to it from the terms. */
+    html:not([lang|="de"]) footer a[href^="/kuendigen"] { display: none; }</style>
 <link rel="stylesheet" href="/products/links.css">
-<link rel="stylesheet" href="/drift/base.css"><link rel="stylesheet" href="/drift/home.css"><link rel="preload" as="image" fetchpriority="high" href="/drift/mark.webp"><script defer src="/drift/sky.js"></script></head>
+<link rel="stylesheet" href="/drift/base.css"><link rel="stylesheet" href="/drift/home.css"><link rel="preload" as="image" fetchpriority="high" href="/drift/mark.webp"><script defer src="/drift/sky.js"></script><link rel="stylesheet" href="/relay/relay.css"><script defer src="/relay/words.js"></script><script defer src="/relay/relay.js"></script><script defer src="/relay/trails.js"></script></head>
 <body class="fx-home"><svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
  <symbol id="fx-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
  <symbol id="fx-play" viewBox="0 0 24 24"><path d="M6 4.8q0-1.7 1.6-.9l13 7.2q1.4.9 0 1.8l-13 7.2q-1.6.8-1.6-.9z" fill="currentColor"/></symbol>
@@ -863,5 +865,5 @@
   </dialog>
   <script src="/media/flotaryx-demo/player.js?v=31-2" defer></script>
 <script src="/proto/explorer.js?v=20270101" defer></script>
-<script src="/drift/home.js"></script><script defer src="/drift/motion.js"></script></body>
+<script src="/drift/home.js"></script></body>
 </html>
