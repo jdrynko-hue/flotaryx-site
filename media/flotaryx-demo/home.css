@@ -23,3 +23,20 @@
 .nav-install { text-align: center; font-size: .875rem; }
 @media (max-width: 1050px) { .header-entry-actions .nav-compact-login { text-align: center; } }
 @media (max-width: 760px) { .header-actions { flex-wrap: wrap; } .nav-install { padding-inline: .65rem; } }
+
+.flx-scenes{scroll-margin-top:100px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:clamp(14px,2vw,24px)}
+.film-insert .flx-scene{position:relative;display:grid;align-items:end;isolation:isolate;overflow:hidden;min-width:0;width:100%;aspect-ratio:16/9;padding:clamp(16px,2.1vw,30px);border:1px solid #ffffff36;border-radius:22px;background:#08241c;color:#fffdf6;text-align:left;cursor:pointer;font:inherit;box-shadow:0 12px 30px #001c191c}
+.flx-scene img,.flx-scene::before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.flx-scene::before{content:"";z-index:-1;background:linear-gradient(to top,#02140ff7 0%,#02140fcc 22%,#02140f55 40%,#02140f08 61%)}
+.flx-scene-clock{position:absolute;top:15px;right:17px;font-size:.81rem;line-height:1;font-weight:650;font-variant-numeric:tabular-nums;background:#071e19df;padding:7px 10px;border-radius:8px}
+.flx-scene-meta{display:flex;align-items:center;gap:clamp(12px,1.3vw,20px)}
+.flx-scene-text{display:grid;gap:6px;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.flx-scene-label{font-size:.77rem;line-height:1.15;letter-spacing:.13em;text-transform:uppercase;font-weight:740;color:#a8f4ce}
+.flx-scene-title{font:700 clamp(1.13rem,1.84vw,1.68rem)/1.12 var(--display,"Space Grotesk"),sans-serif;letter-spacing:-.03em;text-wrap:balance;color:#fffdf6}
+.flx-scene-play{display:grid;place-items:center;flex:none;width:clamp(42px,4vw,56px);aspect-ratio:1;border-radius:50%;background:#ffb632;color:#08231c}
+.flx-scene:hover .flx-scene-play{background:#ffca66}
+.flx-scene:focus-visible{outline:3px solid #ffb632;outline-offset:5px}
+@media(min-width:681px) and (max-width:970px){.film-insert .flx-scene{aspect-ratio:1.51}}
+@media(max-width:680px){.flx-scenes{grid-template-columns:1fr}.film-insert .flx-scene{border-radius:17px}.flx-scene-clock{top:12px;right:12px}.film-dialog h2{font-size:1.12rem}}
+@media(max-width:980px){.flx-scene::before{background:linear-gradient(to top,#02140ffd 0%,#02140fd9 38%,#02140f33 70%)}.film-insert .flx-scene{min-height:208px}}
+@media(prefers-reduced-motion:no-preference){html:not(.fx-reduce) .flx-scene img{transition:transform .35s ease}html:not(.fx-reduce) .flx-scene:hover img{transform:scale(1.03)}}

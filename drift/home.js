@@ -83,11 +83,40 @@ $$('.role h3').forEach((h,i)=>{
 });
 const zoom=document.createElement('dialog');zoom.className='fx-lightbox';
 const close=document.createElement('button');close.textContent='×';close.type='button';close.setAttribute('aria-label',document.querySelector('#film-close').getAttribute('aria-label'));close.onclick=()=>zoom.close();
-const pic=new Image();zoom.append(close,pic);document.body.append(zoom);
+const viewport=document.createElement('div'), pic=new Image();
+const magnify=document.createElement('button');
+magnify.type='button';
+magnify.setAttribute('aria-label',({
+ pl:'Powiększ',en:'Zoom',de:'Vergrößern',sk:'Zväčšiť',cs:'Zvětšit',hu:'Nagyítás',
+ ro:'Mărește',es:'Ampliar',fr:'Agrandir',it:'Ingrandisci',uk:'Збільшити',pt:'Ampliar'
+})[lang]||'Zoom');
+viewport.append(pic);
+zoom.append(magnify,close,viewport);document.body.append(zoom);
 zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close()});
-for(const img of $$('.showcase img, #report-image')){
+function scaleImage(full){
+ magnify.setAttribute('aria-pressed',String(full));
+ magnify.textContent=full?'−':'+';
+ viewport.classList.toggle('enlarged',full);
+ viewport.tabIndex=full?0:-1;
+ viewport.scrollTo(0,0);
+}
+magnify.onclick=pic.onclick=()=>scaleImage(!viewport.classList.contains('enlarged'));
+const expandIcon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+expandIcon.setAttribute('aria-hidden','true');
+expandIcon.setAttribute('viewBox','0 0 24 24');
+expandIcon.classList.add('fx-image-expand');
+const arrows=document.createElementNS(expandIcon.namespaceURI,'path');
+arrows.setAttribute('d','M14 4h6v6M20 4l-6.5 6.5M10 20H4v-6m0 6 6.5-6.5');
+expandIcon.append(arrows);
+for(const img of $$('.showcase img, #report-image, .product-demo figure img')){
+ img.after(expandIcon.cloneNode(true));
  img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-haspopup','dialog');
- const open=()=>{pic.src=img.src;pic.alt=img.alt;zoom.setAttribute('aria-label',img.alt);zoom.showModal();zoom.scrollTop=0};
+ const open=()=>{
+  pic.src=img.src;pic.alt=img.alt;
+  zoom.setAttribute('aria-label',img.alt);
+  scaleImage(false);
+  zoom.showModal();
+ };
  img.addEventListener('click',open);
  img.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();open()}});
 }

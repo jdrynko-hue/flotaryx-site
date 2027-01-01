@@ -4,11 +4,9 @@ const video = document.getElementById('film-player');
 const voice = document.getElementById('film-voice');
 const captions = document.getElementById('film-captions');
 const tracks = Array.from(video.querySelectorAll('track'));
-const chapters = {
-  pl: [0, 42.96, 60.59, 73.76, 80],
-  en: [0, 41.1, 56.4, 67, 73],
-};
-
+const filmTitle = document.getElementById('film-dialog-title');
+const defaultTitle = filmTitle.textContent;
+let film = 'ad';
 let launcher;
 let mediaVoice;
 let pageLanguage;
@@ -21,21 +19,19 @@ function syncCaptions() {
   }
 }
 
-function matchTime(time, previousVoice, nextVoice) {
-  const previous = chapters[previousVoice];
-  const next = chapters[nextVoice];
-  const chapter = previous.findIndex((start, index) => (
-    index < previous.length - 1 && time < previous[index + 1]
-  ));
-  if (chapter < 0) return next.at(-1);
-  const progress = (time - previous[chapter]) / (previous[chapter + 1] - previous[chapter]);
-  return next[chapter] + progress * (next[chapter + 1] - next[chapter]);
-}
-
 function loadVoice() {
   mediaVoice = voice.value;
   for (const track of tracks) {
-    track.src = new URL(`ad-${mediaVoice}-${track.srclang}.vtt`, mediaBase).href;
+    // Episodes use the same cue windows for both narrators.
+    const stem = film === 'ad' ? 'ad-' + mediaVoice : film;
+    const url = new URL(stem + '-' + track.srclang + '.vtt?v=31-2', mediaBase).href;
+    if (track.src === url) continue;
+    // Reopening with a different voice can append a second copy of loaded cues.
+    if (track.readyState === HTMLTrackElement.LOADED && track.track.mode === 'disabled') {
+      track.track.mode = 'hidden';
+    }
+    for (const cue of Array.from(track.track.cues || [])) track.track.removeCue(cue);
+    track.src = url;
   }
   syncCaptions();
   video.preload = 'metadata';
@@ -44,20 +40,23 @@ function loadVoice() {
     if (requestedTime > 0) video.currentTime = Math.min(requestedTime, video.duration - 0.05);
     if (shouldPlay) video.play().catch(() => {});
   };
-  const useWebM = mediaVoice === 'en' && video.canPlayType('video/webm; codecs="vp9, opus"');
+  const useWebM = film === 'ad' && mediaVoice === 'en' && video.canPlayType('video/webm; codecs="vp9, opus"');
   const extension = useWebM ? 'webm' : 'mp4';
-  video.src = new URL(`flotaryx-ad-${mediaVoice}.${extension}`, mediaBase).href;
+  video.src = new URL(`flotaryx-${film}-${mediaVoice}.${extension}?v=31-2`, mediaBase).href;
 }
 
 for (const button of document.querySelectorAll('[data-open-film]')) {
   button.addEventListener('click', () => {
     const language = document.documentElement.lang;
     voice.value = language === 'pl' ? 'pl' : 'en';
-    if (pageLanguage !== language) {
+    if (pageLanguage !== language || captions.value === mediaVoice) {
       const localizedTrack = tracks.find(track => track.srclang === language);
       captions.value = localizedTrack ? language : voice.value;
       pageLanguage = language;
     }
+    const requested = button.dataset.openFilm;
+    film = requested === 'driver' || requested === 'garage' ? requested : 'ad';
+    filmTitle.textContent = button.querySelector('.flx-scene-title')?.textContent || defaultTitle;
     launcher = button;
     requestedTime = 0;
     shouldPlay = true;
@@ -73,7 +72,7 @@ voice.addEventListener('change', () => {
     requestedTime = video.currentTime;
     shouldPlay = !video.paused;
   }
-  requestedTime = matchTime(requestedTime, mediaVoice, voice.value);
+  // Each film keeps its picture timing when the narration changes.
   if (captions.value === mediaVoice) captions.value = voice.value;
   loadVoice();
 });
