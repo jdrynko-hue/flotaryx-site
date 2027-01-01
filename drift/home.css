@@ -284,3 +284,74 @@ html:has(.fx-reduce) { scroll-behavior: auto; }
 .fx-home .fx-actions .fx-video:hover { background: #366350; }
 .fx-home .fx-actions .fx-video .duration { border-left-color: #bde9d437; }
 .fx-home .feature-diagram b{color:var(--soft)}
+
+/* Only the homepage opts in. The document, including the last CTA, retains
+   its intrinsic size; at rest none of the motion styles apply. */
+.fx-home .fx-shutter { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .fx-home:not(.fx-reduce) .fx-receding:not(:focus-within) :is(.fx-head, .fx-actions) {
+    scale: var(--fx-distance);
+    transform-origin: 50% 70%;
+  }
+
+  .fx-home:not(.fx-reduce) .fx-opening:not(:focus-within) {
+    position: relative;
+    clip-path: inset(var(--fx-cut) round var(--fx-round));
+    isolation: isolate;
+  }
+  .fx-opening:not(:focus-within) .product-demo-heading h2,
+  .fx-opening:not(:focus-within) .cta-inner h2 {
+    opacity: var(--fx-title);
+    translate: 0 var(--fx-lift);
+  }
+  .fx-opening:not(:focus-within) :is(.product-demo-heading p, .product-demo-cta,
+      .product-demo-steps, .cta-inner a, .product-demo-personal, .product-demo-split figure) {
+    opacity: var(--fx-detail);
+    translate: 0 var(--fx-rise);
+  }
+  .fx-home:not(.fx-reduce) .fx-opening:not(:focus-within) > .fx-shutter {
+    position: absolute;
+    z-index: 1;
+    inset: var(--fx-cut);
+    display: grid;
+    place-items: center;
+    border-radius: var(--fx-round);
+    color: var(--accent);
+    background: radial-gradient(ellipse at 50% 20%, #ffb63214, transparent 75%), var(--ice);
+    box-shadow: inset 0 0 0 1px #d2f4dc55, inset 0 1px 0 #fffffe20;
+    opacity: var(--fx-cover);
+    pointer-events: none;
+    contain: layout style;
+  }
+  .fx-shutter .fx-emblem {
+    width: 42px;
+    height: 42px;
+    background: url(/icons/flotaryx.svg) center / contain no-repeat;
+    opacity: var(--fx-symbol);
+  }
+  .fx-shutter .fx-icon {
+    width: 27px;
+    height: 27px;
+    opacity: var(--fx-symbol);
+  }
+  .fx-home .fx-counter { position: relative; }
+  .fx-home .fx-counter > span {
+    position: absolute;
+    inset: 0;
+    color: var(--paper);
+    text-align: end;
+    white-space: nowrap;
+    contain: layout style;
+  }
+  .fx-home .timeline.fx-progressing::after {
+    transform-origin: left center;
+    animation: fx-line 840ms cubic-bezier(.2,.7,.23,1) both;
+  }
+  @keyframes fx-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+/* Match the intrinsic sizes of the existing lazy previews, even before
+   Firefox and WebKit have decoded them. Do not shift the scroll anchor. */
+.fx-home .showcase .browser img { aspect-ratio: auto 1420 / 1150; }
+.fx-home .showcase .phone img { aspect-ratio: auto 780 / 1240; }
+.fx-home .fx-shutter { overflow-anchor: none; }
