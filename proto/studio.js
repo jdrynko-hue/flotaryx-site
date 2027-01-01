@@ -11,11 +11,12 @@ const params = new URLSearchParams(location.search);
 const lang = canonical(params.get('lang')) || canonical(storedLanguage) ||
   (navigator.languages || [navigator.language]).map(canonical).find(Boolean) || 'en';
 const I18N = window.FLOTARYX_STUDIO_I18N;
-const T = I18N[lang];
+const us = lang === 'en' && params.get('currency') === 'usd';
+const T = us ? {...I18N.en, locale: 'en-US', currency: 'USD'} : I18N[lang];
 const t = (key, values = {}) => Object.entries(values)
   .reduce((text, [name, value]) => text.replaceAll('{' + name + '}', value), T[key]);
-// Sample amounts are kept in PLN and shown in the currency of the page language.
-const factor = {PLN: 1, GBP: 0.2, EUR: 0.235}[T.currency];
+// Demo amounts only. Both English previews use the same illustrative values.
+const factor = {PLN: 1, GBP: 0.2, USD: 0.2, EUR: 0.235}[T.currency];
 const amount = new Intl.NumberFormat(T.locale, {
   style: 'currency', currency: T.currency, maximumFractionDigits: 0,
 });
@@ -255,7 +256,9 @@ document.documentElement.lang = lang;
 document.title = t('title');
 for (const element of document.querySelectorAll('[data-t]')) element.textContent = t(element.dataset.t);
 for (const element of document.querySelectorAll('[data-t-aria]')) element.setAttribute('aria-label', t(element.dataset.tAria));
-for (const link of document.querySelectorAll('[data-home]')) link.setAttribute('href', '/' + lang + '/');
+const region = lang === 'en' && ['gbp', 'usd'].includes(params.get('currency'))
+  ? '?currency=' + params.get('currency') : '';
+for (const link of document.querySelectorAll('[data-home]')) link.setAttribute('href', '/' + lang + '/' + region);
 if (params.has('lang')) { try { localStorage.setItem('flotaryx-language', lang); } catch {} }
 // The home page captures each view without the navigation rail.
 if (params.get('frame') === 'preview') document.body.classList.add('preview');
